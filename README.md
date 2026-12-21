@@ -6,6 +6,8 @@ The first experiment gives a reviewer a budget of 20 candidate pairs per work. C
 
 **Status** — In a [synthetic stress test](studies/ordered-pairs/result.md), the order rule recovered all 40 short passages but missed every single-line and interrupted passage. It recovered 140 of 240 assignments overall, compared with 152 for the baseline. Run `python synthetic_study.py` to reproduce the comparison. No ancient text has been identified.
 
+The [first real-data audit](studies/corpus-audit/result.md) checks 1,000 eBL records and four matching rows in a pair already linked by an editor. It shows how restored signs and missing line boundaries can inflate the apparent support. The original texts are kept outside this repository.
+
 ## Try a difficult case
 
 Use Python 3.9 or newer from the repository root. No downloads, dependencies or network access are required.

@@ -11,3 +11,4 @@ Add one dated entry per study. Preserve links to earlier plans and corrections. 
 | Study | Status | Plan | Result | Independent check |
 | --- | --- | --- | --- | --- |
 | 2026-12-21 · BF-01 ordered pairs | Synthetic test complete · prediction failed | [Plan](studies/ordered-pairs/plan.md) | [Result](studies/ordered-pairs/result.md) | Pending |
+| 2026-12-21 · BF-02 corpus audit | Real example, exploratory | [Plan](studies/corpus-audit/plan.md) · [Addition](studies/corpus-audit/boundaries.md) | [Result](studies/corpus-audit/result.md) | Separate calculation on the same export, philological review pending |
