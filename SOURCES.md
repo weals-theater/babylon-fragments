@@ -2,6 +2,10 @@
 
 This independent pilot uses invented examples. It includes no imported transliterations, museum photographs or upstream program code.
 
+## Generated cases
+
+[BF-01 generator v1](synthetic_study.py) produces invented signs, reference passages, damaged queries and absent controls locally. Seeds 1927 and 2026 define separate splits. The [study report](studies/ordered-pairs/result.md) gives the provenance and commands. This generator draws no material from the corpus below.
+
 ## Corpus
 
 - [Electronic Babylonian Literature](https://www.ebl.lmu.de/) is the place to check current identifications. Record the date and stable catalogue references for every comparison.

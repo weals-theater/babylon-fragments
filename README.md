@@ -4,7 +4,7 @@
 
 The first experiment gives a reviewer a budget of 20 candidate pairs per work. Can two rare sign sequences in the same line order help a reviewer recover more genuine parallels than a simple count of shared signs in pairs?
 
-**Status** — A working offline baseline and a proposed experiment. All examples here are synthetic. No identification of an ancient text is claimed.
+**Status** — In a [synthetic stress test](studies/ordered-pairs/result.md), the order rule recovered all 40 short passages but missed every single-line and interrupted passage. It recovered 140 of 240 assignments overall, compared with 152 for the baseline. Run `python synthetic_study.py` to reproduce the comparison. No ancient text has been identified.
 
 ## Try a difficult case
 
