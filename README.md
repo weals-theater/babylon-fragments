@@ -8,6 +8,8 @@ The first experiment gives a reviewer a budget of 20 candidate pairs per work. C
 
 The [first real-data audit](studies/corpus-audit/result.md) checks 1,000 eBL records and four matching rows in a pair already linked by an editor. It shows how restored signs and missing line boundaries can inflate the apparent support. The original texts are kept outside this repository.
 
+A [second synthetic test](studies/order-fallback/result.md) lets the matcher use a fallback when a fragment lacks two adjacent lines with visible pairs. It recovered five more assignments than strict order but flagged eight more queries with no correct answer in the index. Run `python fallback_study.py` for the full comparison.
+
 ## Try a difficult case
 
 Use Python 3.9 or newer from the repository root. No downloads, dependencies or network access are required.

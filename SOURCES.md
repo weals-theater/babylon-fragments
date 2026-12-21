@@ -6,6 +6,8 @@ This independent pilot uses invented examples. It includes no imported translite
 
 [BF-01 generator v1](synthetic_study.py) produces invented signs, reference passages, damaged queries and absent controls locally. Seeds 1927 and 2026 define separate splits. The [study report](studies/ordered-pairs/result.md) gives the provenance and commands. This generator draws no material from the corpus below.
 
+[BF-03 generator v2](fallback_study.py) uses fresh invented works with seeds 3101 and 3102. The [fallback study](studies/order-fallback/result.md) varies the overlap of absent controls in five settings that share the evaluation works. No external data is required.
+
 ## Corpus
 
 - [Electronic Babylonian Literature](https://www.ebl.lmu.de/) is the place to check current identifications. Record the date and stable catalogue references for every comparison.
