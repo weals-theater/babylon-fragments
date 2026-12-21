@@ -1,0 +1,22 @@
+# Sources and reuse
+
+This independent pilot uses invented examples. It includes no imported transliterations, museum photographs or upstream program code.
+
+## Corpus
+
+- [Electronic Babylonian Literature](https://www.ebl.lmu.de/) is the place to check current identifications. Record the date and stable catalogue references for every comparison.
+- [Transliterated Cuneiform Tablets of the Electronic Babylonian Library Platform](https://openhumanitiesdata.metajnl.com/articles/148/files/65ce03d0e876f.pdf) describes the corpus and its separate rights for data and software. The paper gives [the archived data DOI](https://doi.org/10.5281/zenodo.10018951).
+- The paper lists the published `fragments.json` snapshot under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Give attribution, link the license, describe changes, observe the noncommercial restriction and share adaptations under the applicable share-alike terms. Check terms separately for API updates, translations and images.
+- [The eBL loader and parser](https://github.com/ElectronicBabylonianLiterature/transliterated-fragments) are available under the MIT License. The upstream example includes a first batch of 1,000 fragments. Record the exact revision and verify the parser against the selected data version.
+
+## Earlier research
+
+Fabian Simonjetz, Jussi Laasonen, Yunus Cobanoglu, Alexander Fraser and Enrique Jiménez, 2024. [Reconstruction of Cuneiform Literary Texts as Text Matching](https://aclanthology.org/2024.lrec-main.1197/) · [Paper](https://aclanthology.org/2024.lrec-main.1197.pdf).
+
+The authors report up to 94% top-three retrieval on an artificial-fragment task. Separately, an expert reviewed 300 candidates for *Maqlû* and identified three previously unrecognized manuscripts. The first figure does not estimate the chance that a new catalogue suggestion is correct.
+
+[The authors’ n-gram matcher](https://github.com/ElectronicBabylonianLiterature/ngram-matcher) is a reference for a future comparison. Our small pair-count baseline was written independently. Check the terms of the precise upstream release before redistributing any part of that implementation.
+
+## Evidence to share
+
+Prefer museum identifiers, source links, code, counts and line references. Verify image permissions with the relevant collection. Keep original data, access credentials and hidden answer keys outside the public repository.

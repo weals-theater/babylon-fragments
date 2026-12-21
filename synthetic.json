@@ -1,0 +1,10 @@
+{
+  "description": "Invented sign IDs and passages for software checks only",
+  "query": ["X01 X02 ? X03", "X04 X05"],
+  "candidates": {
+    "A-reversed": ["X04 X05", "X01 X02"],
+    "B-ordered": ["X01 X02 X09", "X04 X05"],
+    "C-formula": ["X01 X02 X01 X02", "X01 X02"],
+    "D-gap-trap": ["X02 X03", "X03 X04"]
+  }
+}
