@@ -5,6 +5,7 @@
 | Study | Status | Plan | Result | Independent check |
 | --- | --- | --- | --- | --- |
 | BF-04 · Adjacent passages | 16 pairs, two known Lamaštu passages recovered in one pair | [Plan](studies/adjacent-passages/plan.md) | [Result](studies/adjacent-passages/result.md) | Separate enumeration on the same data, specialist review pending |
+| BF-05 · Masked retrieval | Exploratory, one retained completion | [Plan](studies/masked-retrieval/plan.md) | [Result](studies/masked-retrieval/result.md) | Same-data direct scan and baseline comparison, expert review pending |
 
 ## 2026-12-21 · Initial release
 

@@ -9,6 +9,10 @@ This independent pilot uses invented examples. It includes no imported translite
 - The paper lists the published `fragments.json` snapshot under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Give attribution, link the license, describe changes, observe the noncommercial restriction and share adaptations under the applicable share-alike terms. Check terms separately for API updates, translations and images.
 - [The eBL loader and parser](https://github.com/ElectronicBabylonianLiterature/transliterated-fragments) are available under the MIT License. The upstream example includes a first batch of 1,000 fragments. Record the exact revision and verify the parser against the selected data version.
 
+### BF-05 · Local masked retrieval
+
+[BF-05](studies/masked-retrieval/result.md) uses the [1,000-record eBL example](https://github.com/ElectronicBabylonianLiterature/transliterated-fragments/blob/e5cf0afb5f42ae90920dc4a6b5b7b829a368ddf2/ebl/fragments.json), 22 December 2026. Credit Yunus Cobanoglu, Jussi Laasonen, Fabian Simonjetz, Ilya Khait, Sophie Cohen, Zsombor Földi, Aino Hätinen, Adrian Heinrich, Tonio Mitto, Geraldina Rozzi, Luis Sáenz and Enrique Jiménez, [2024](https://doi.org/10.5334/johd.148). Observe [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) for the data. The noncommercial local test screens rows, masks a code and reports only aggregate counts. No transliterations, derived passages, images or upstream code are bundled. No equivalence to a specific Zenodo release is assumed.
+
 ## Earlier research
 
 Fabian Simonjetz, Jussi Laasonen, Yunus Cobanoglu, Alexander Fraser and Enrique Jiménez, 2024. [Reconstruction of Cuneiform Literary Texts as Text Matching](https://aclanthology.org/2024.lrec-main.1197/) · [Paper](https://aclanthology.org/2024.lrec-main.1197.pdf).
