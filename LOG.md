@@ -8,6 +8,7 @@
 | BF-05 · Masked retrieval | Exploratory, one retained completion | [Plan](studies/masked-retrieval/plan.md) | [Result](studies/masked-retrieval/result.md) | Same-data direct scan and baseline comparison, expert review pending |
 | BF-06 · Gilgameš XII line location | Exploratory · 17 correct in 34 unique suggestions | [Plan](studies/gilgamesh-lines/plan.md) | [Results](studies/gilgamesh-lines/result.md) | Separate implementation on the same edition, specialist review pending |
 | BF-07 · Gilgameš XII winning margin | Exploratory · 9 wrong and 6 correct removed | [Plan](studies/gilgamesh-margin/plan.md) | [Results](studies/gilgamesh-margin/result.md) | Direct rival comparison on the same inputs, specialist review pending |
+| BF-09 · Pair support across two works | Exploratory · XI lost 37 correct and removed 27 wrong locations | [Plan](studies/pair-support/plan.md) | [Results](studies/pair-support/result.md) | Separate enumeration on the same displays, specialist review pending |
 
 ## 2026-12-21 · Initial release
 

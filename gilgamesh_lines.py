@@ -15,7 +15,7 @@ CONTROLS = "3dfcc07a396a0c35f89cc03fd3db8f00ced8b4c48dc1857e9a35e03965317211"
 def read_snapshot(path, digest):
     data = path.read_bytes()
     if sha256(data).hexdigest() != digest:
-        raise ValueError("Unexpected snapshot. Check the BF-06 plan.")
+        raise ValueError("Unexpected snapshot. Check the study plan.")
     return json.loads(data)
 
 
@@ -63,7 +63,12 @@ def family(m):
     return m["provenance"], m["period"], stem[1]
 
 
-def prepare(edition):
+def prepare(edition, *, keep_tokens=False, skip_omitted=False):
+    """BF-06 defaults to pair sets and stops on unhandled omissions.
+
+    BF-09 needs sign positions and excludes whole readings with omissions.
+    Both use the same two-distinct-pair eligibility rule.
+    """
     witnesses = {m["id"]: family(m) for m in edition["manuscripts"]
                  if m["type"] == "Library"}
     readings = []
@@ -77,6 +82,9 @@ def prepare(edition):
                     stats["excluded_quotations"] += 1
                     continue
                 if record["omittedWords"]:
+                    if skip_omitted:
+                        stats["excluded_omissions"] += 1
+                        continue
                     raise ValueError("Recheck handling of omitted words")
                 stats["library_readings"] += 1
                 tokens = []
@@ -89,7 +97,8 @@ def prepare(edition):
                     tokens.extend(part)
                 visible = features(tokens)
                 if len(visible) >= 2:
-                    readings.append((witnesses[identity], row, visible))
+                    readings.append((witnesses[identity], row,
+                                     tuple(tokens) if keep_tokens else visible))
     stats["eligible"] = len(readings)
     stats["eligible_rows"] = len({row for _, row, _ in readings})
     return readings, stats

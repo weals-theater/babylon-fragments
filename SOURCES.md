@@ -29,6 +29,30 @@ The [source notes](studies/adjacent-passages/sources.md) give the pinned eBL exa
 
 [Poem of Gilgameš, Standard Babylonian XII](https://www.ebl.lmu.de/corpus/L/1/4) in the electronic Babylonian Library, edited by Andrew R. George, revised by Geraldina Rozzi and Enrique Jiménez. The edition metadata gives 2022-10-13 as its publication date. BF-06 used a [saved display](https://github.com/mitchhs12/gilgamesh_ds/blob/bb1cda24d10603e2ab37a88efa6af40701b72a68/data/raw/Standard_Babylonian_XII.json) and [nine-work controls and credits](https://github.com/mitchhs12/gilgamesh_ds/tree/bb1cda24d10603e2ab37a88efa6af40701b72a68/data/gaps) from mitchhs12/gilgamesh_ds, retrieved 2026-12-22. The [source project](https://github.com/mitchhs12/gilgamesh_ds/tree/bb1cda24d10603e2ab37a88efa6af40701b72a68) describes its adapted eBL readings as [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). We filtered words and compared literal pairs locally. This repository contains aggregate results and independent code. See the [snapshot hashes](studies/gilgamesh-lines/plan.md).
 
+## BF-09 · Two works, three displays
+
+[BF-09](studies/pair-support/result.md) compares the following electronic
+Babylonian Library editions, accessed 22 December 2026.
+
+- [Poem of Gilgameš XI](https://www.ebl.lmu.de/corpus/L/1/4/SB/XI) and
+  [XII](https://www.ebl.lmu.de/corpus/L/1/4/SB/XII), edited by Andrew R. George,
+  revised by Geraldina Rozzi and Enrique Jiménez. The two saved displays come
+  from [mitchhs12/gilgamesh_ds](https://github.com/mitchhs12/gilgamesh_ds/tree/bb1cda24d10603e2ab37a88efa6af40701b72a68/data/raw).
+- [Descent of Ištar](https://www.ebl.lmu.de/corpus/L/1/8/SB/-), edited by
+  Albert Setälä, revised by Zsombor J. Földi, Aino Hätinen, Enrique Jiménez
+  and Geraldina Rozzi. We retrieved the
+  [display](https://www.ebl.lmu.de/api/texts/L/1/8/chapters/Standard%20Babylonian/-/display)
+  directly to apply the same word exclusions to both works.
+
+The [plan](studies/pair-support/plan.md) records the exact files and hashes.
+See the [eBL corpus description](https://www.ebl.lmu.de/about/corpus) and
+[eBL reuse information](https://www.ebl.lmu.de/about). Respect the
+[CC BY-NC-SA 4.0 terms](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+for eBL readings. The study filtered words and compared sign positions
+locally for noncommercial research. Only code, invented examples and
+aggregates are included. No translations, images or source readings are
+distributed.
+
 ## Evidence to share
 
 Prefer museum identifiers, source links, code, counts and line references. Verify image permissions with the relevant collection. Keep original data, access credentials and hidden answer keys outside the public repository.
