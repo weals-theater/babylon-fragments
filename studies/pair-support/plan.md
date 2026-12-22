@@ -5,9 +5,9 @@
 In the invented reading `A B C`, both `A B` and `B C` count towards the minimum
 in [match.py](../../match.py). They reuse the middle position. Does refusing
 such support preferentially remove wrong locations? It may just penalize
-short correct readings. [BF-05](../masked-retrieval/plan.md) fixed two flanks
-around a gap. [BF-06](../gilgamesh-lines/result.md) and
-[BF-07](../gilgamesh-margin/result.md) varied the cutoff and lead. This check
+short correct readings. [BF-05](https://github.com/weals-theater/babylon-fragments/blob/d67d9d48a7313fbe63d3e606cf96b9fa7f36d8d6/studies/masked-retrieval/plan.md) fixed two flanks
+around a gap. [BF-06](https://github.com/weals-theater/babylon-fragments/blob/d67d9d48a7313fbe63d3e606cf96b9fa7f36d8d6/studies/gilgamesh-lines/result.md) and
+[BF-07](https://github.com/weals-theater/babylon-fragments/blob/d67d9d48a7313fbe63d3e606cf96b9fa7f36d8d6/studies/gilgamesh-margin/result.md) varied the cutoff and lead. This check
 keeps the ranking fixed and tests the actual sign positions in its winners.
 
 ## Inputs fixed before scoring

@@ -22,7 +22,10 @@ We committed the plan locally before scoring. It retains its original
 BF-08 label. When preparing publication we found a separate
 [PR #8](https://github.com/weals-theater/babylon-fragments/pull/8) that had
 used that number and the same filenames. We assigned this study BF-09
-and moved the files. The plan text, analysis and counts are unchanged.
+and moved the files. The study design, analysis and counts are unchanged.
+For integration into main, three links in the [original plan](https://github.com/weals-theater/babylon-fragments/blob/5559c77d0c9833fa034f41d9165c2191cc057c00/studies/pair-support/plan.md)
+now point to the earlier studies at their pinned revision. The reader
+lives in `tablet_readings.py` so BF-09 can run without the other branches.
 
 Both studies use the same XI snapshot. PR #8 withheld a whole provenance
 and excluded readings spanning breaks or columns. Here we withheld one
@@ -164,7 +167,9 @@ python -m unittest discover -s tests -v
 python pair_support.py "$folder"
 ```
 
-Both examples and 43 tests passed. Codex prepared the plan, inspected the
+Both examples and 43 tests passed on the original branch based on BF-07.
+The standalone integration with BF-08 reproduced the complete output.
+Codex prepared the plan, inspected the
 parser, implemented the comparison and ran the checks. A second AI agent
 used a manual family map and enumerated disjoint pair combinations on the
 same inputs. Direct intersections agreed with the baseline scores. The

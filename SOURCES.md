@@ -1,6 +1,6 @@
 # Sources and reuse
 
-This independent pilot uses invented examples. It includes no imported transliterations, museum photographs or upstream program code.
+The public example and tests use invented data. This repository includes no imported transliterations, museum photographs or upstream program code.
 
 ## Corpus
 
@@ -9,9 +9,12 @@ This independent pilot uses invented examples. It includes no imported translite
 - The paper lists the published `fragments.json` snapshot under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Give attribution, link the license, describe changes, observe the noncommercial restriction and share adaptations under the applicable share-alike terms. Check terms separately for API updates, translations and images.
 - [The eBL loader and parser](https://github.com/ElectronicBabylonianLiterature/transliterated-fragments) are available under the MIT License. The upstream example includes a first batch of 1,000 fragments. Record the exact revision and verify the parser against the selected data version.
 
-### BF-05 · Local masked retrieval
+### Disjoint pairs in Gilgameš XI
 
-[BF-05](studies/masked-retrieval/result.md) uses the [1,000-record eBL example](https://github.com/ElectronicBabylonianLiterature/transliterated-fragments/blob/e5cf0afb5f42ae90920dc4a6b5b7b829a368ddf2/ebl/fragments.json), 22 December 2026. Credit Yunus Cobanoglu, Jussi Laasonen, Fabian Simonjetz, Ilya Khait, Sophie Cohen, Zsombor Földi, Aino Hätinen, Adrian Heinrich, Tonio Mitto, Geraldina Rozzi, Luis Sáenz and Enrique Jiménez, [2024](https://doi.org/10.5334/johd.148). Observe [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) for the data. The noncommercial local test screens rows, masks a code and reports only aggregate counts. No transliterations, derived passages, images or upstream code are bundled. No equivalence to a specific Zenodo release is assumed.
+The [study](studies/disjoint-pairs/result.md) uses the [electronic Babylonian Library edition](https://www.ebl.lmu.de/corpus/L/1/4) of the Poem of Gilgameš, Standard Babylonian XI, edited by Andrew R. George and revised by Geraldina Rozzi and Enrique Jiménez (edition record dated 2022-10-13).
+We retrieved the [saved edition](https://github.com/mitchhs12/gilgamesh_ds/blob/bb1cda24d10603e2ab37a88efa6af40701b72a68/data/raw/Standard_Babylonian_XI.json) on 2026-12-22.
+The [source project](https://github.com/mitchhs12/gilgamesh_ds/tree/bb1cda24d10603e2ab37a88efa6af40701b72a68) credits the eBL contributors and specifies [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) for its adapted eBL readings.
+The local noncommercial check filtered words, marked gaps and compared literal pairs. Only counts and structural diagnostics are reported. Keep the download outside Git and observe the source terms for any adaptations.
 
 ## Earlier research
 
@@ -20,14 +23,6 @@ Fabian Simonjetz, Jussi Laasonen, Yunus Cobanoglu, Alexander Fraser and Enrique 
 The authors report up to 94% top-three retrieval on an artificial-fragment task. Separately, an expert reviewed 300 candidates for *Maqlû* and identified three previously unrecognized manuscripts. The first figure does not estimate the chance that a new catalogue suggestion is correct.
 
 [The authors’ n-gram matcher](https://github.com/ElectronicBabylonianLiterature/ngram-matcher) is a reference for a future comparison. Our small pair-count baseline was written independently. Check the terms of the precise upstream release before redistributing any part of that implementation.
-
-## BF-04 · Adjacent passages
-
-The [source notes](studies/adjacent-passages/sources.md) give the pinned eBL example, the ATF specification, the Penn catalogue, the manuscript concordance and the published alignment used to check the two Lamaštu windows. A related museum number differs across sources. Keep it unresolved in the input.
-
-## BF-06 · Gilgameš XII
-
-[Poem of Gilgameš, Standard Babylonian XII](https://www.ebl.lmu.de/corpus/L/1/4) in the electronic Babylonian Library, edited by Andrew R. George, revised by Geraldina Rozzi and Enrique Jiménez. The edition metadata gives 2022-10-13 as its publication date. BF-06 used a [saved display](https://github.com/mitchhs12/gilgamesh_ds/blob/bb1cda24d10603e2ab37a88efa6af40701b72a68/data/raw/Standard_Babylonian_XII.json) and [nine-work controls and credits](https://github.com/mitchhs12/gilgamesh_ds/tree/bb1cda24d10603e2ab37a88efa6af40701b72a68/data/gaps) from mitchhs12/gilgamesh_ds, retrieved 2026-12-22. The [source project](https://github.com/mitchhs12/gilgamesh_ds/tree/bb1cda24d10603e2ab37a88efa6af40701b72a68) describes its adapted eBL readings as [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). We filtered words and compared literal pairs locally. This repository contains aggregate results and independent code. See the [snapshot hashes](studies/gilgamesh-lines/plan.md).
 
 ## BF-09 · Two works, three displays
 
