@@ -3,6 +3,7 @@ import argparse
 from collections import Counter
 import json
 from pathlib import Path
+from typing import NamedTuple
 
 from false_alert_cost import EXPECTED
 from neighbor_context import FIELDS, compare, search, window
@@ -50,16 +51,28 @@ def blank():
     return {field: Counter(dict.fromkeys(METRICS, 0)) for field in FIELDS}
 
 
-def evaluate(panel, control):
-    counts = blank()
-    paired = Counter(opportunities=0, either=0, both=0)
-    queries = []
-    for q in panel.centers:
+class Decision(NamedTuple):
+    score: int
+    metrics: dict
+
+
+class Trial(NamedTuple):
+    index: int
+    row: int
+    present: Decision
+    missing: Decision
+    other: Decision
+    correct: bool
+    induced: bool
+
+
+def trials(panel, control):
+    """Share the three fixed central searches and their context with BF-22."""
+    for index, q in enumerate(panel.centers):
         pool = [r for r in panel.centers if r.family != q.family]
         removed = [r for r in pool if r.row == q.row]
         if not removed:
             continue
-        queries.append(q)
         query = window(q, panel.links, panel.context)
         present = search(q.tokens, pool, panel.links)
         missing = search(q.tokens, [r for r in pool if r.row != q.row], panel.links)
@@ -70,18 +83,34 @@ def evaluate(panel, control):
 
         # Identify induced alerts and correct calls only after all decisions.
         correct = bool(present.qualified) and present.qualified[0].row == q.row
-        counts["correct" if correct else "wrong"].update(original)
-        counts["missing_row"].update(absent)
-        counts["missing_work"].update(foreign)
         restored = set().union(*(features(r.tokens) for r in removed))
-        if missing.exclusive and missing.exclusive <= restored:
+        induced = bool(missing.exclusive) and missing.exclusive <= restored
+        yield Trial(index, q.row, Decision(present.score, original),
+                    Decision(missing.score, absent), Decision(other.score, foreign),
+                    correct, induced)
+
+
+def tally(eligible, sample):
+    counts = blank()
+    paired = Counter(opportunities=0, either=0, both=0)
+    rows = []
+    for trial in sample:
+        rows.append(trial.row)
+        original, absent = trial.present.metrics, trial.missing.metrics
+        counts["correct" if trial.correct else "wrong"].update(original)
+        counts["missing_row"].update(absent)
+        counts["missing_work"].update(trial.other.metrics)
+        if trial.induced:
             counts["induced"].update(absent)
-            if correct:
+            if trial.correct:
                 paired["opportunities"] += 1
                 for rule in ("either", "both"):
                     paired[rule] += original[rule] and not absent[rule]
-    return dict(eligible=len(panel.centers), queries=len(queries), rows=len({q.row for q in queries}),
-                counts=counts, paired=paired)
+    return dict(eligible=eligible, queries=len(rows), rows=len(set(rows)), counts=counts, paired=paired)
+
+
+def evaluate(panel, control):
+    return tally(len(panel.centers), trials(panel, control))
 
 
 def summarize(works):
@@ -107,7 +136,7 @@ def check(result):
             raise ValueError("Incomplete accounting of losses")
 
 
-def run(folder):
+def load_panels(folder):
     registry = json.loads(INPUTS.read_text(encoding="utf-8"))
     if registry.keys() != EXPECTED.keys():
         raise ValueError("BF-15 panel changed")
@@ -121,20 +150,26 @@ def run(folder):
     control = panels.pop("XI")
     if len(control.centers) != 506:
         raise ValueError("XI control changed")
-    works = {}
-    for name, panel in panels.items():
-        result = evaluate(panel, control)
+    return panels, control
+
+
+def report(works):
+    for name, result in works.items():
         counts = result["counts"]
         queries, _, alerts, induced, _, foreign = EXPECTED[name]
         if (result["queries"], counts["missing_row"]["baseline"], counts["induced"]["baseline"],
             counts["missing_work"]["baseline"]) != (queries, alerts, induced, foreign):
             raise ValueError(f"BF-15 counts changed for {name}")
-        works[name] = result
     pooled = summarize(works.values())
     check(pooled)
     correct, induced = pooled["counts"]["correct"], pooled["counts"]["induced"]
     passed = 10 * induced["both"] <= induced["baseline"] and 2 * correct["both"] >= correct["baseline"]
     return dict(prediction_met=passed, pooled=pooled, works=works)
+
+
+def run(folder):
+    panels, control = load_panels(folder)
+    return report({name: evaluate(panel, control) for name, panel in panels.items()})
 
 
 if __name__ == "__main__":
