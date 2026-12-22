@@ -16,7 +16,11 @@ A sentence stops at the broken edge of a clay tablet. Another scribe may have co
 
 In our [first puzzle](synthetic.json), two candidates share the same pairs of signs. Only one preserves their order. Which would you read first if you could check just 20 suggestions per work? We’re testing when line order helps, when it misleads, and when the search should come back empty.
 
-**Status** — A working offline baseline and a proposed experiment. All examples here are synthetic. No identification of an ancient text is claimed.
+**Status** — In a [synthetic stress test](studies/ordered-pairs/result.md), the order rule recovered all 40 short passages but missed every single-line and interrupted passage. It recovered 140 of 240 assignments overall, compared with 152 for the baseline. Run `python synthetic_study.py` to reproduce the comparison. No ancient text has been identified.
+
+The [first real-data audit](studies/corpus-audit/result.md) checks 1,000 eBL records and four matching rows in a pair already linked by an editor. It shows how restored signs and missing line boundaries can inflate the apparent support. The original texts are kept outside this repository.
+
+A [second synthetic test](studies/order-fallback/result.md) lets the matcher use a fallback when a fragment lacks two adjacent lines with visible pairs. It recovered five more assignments than strict order but flagged eight more queries with no correct answer in the index. Run `python fallback_study.py` for the full comparison.
 
 ## Try a difficult case
 
@@ -53,7 +57,7 @@ Read the [study protocol](docs/protocol.md) and [sources and reuse terms](SOURCE
 
 ## Join the research
 
-Start with [four matching rows in two real records](https://github.com/weals-theater/babylon-fragments/pull/2). An editor had already linked the passages. How much of the apparent match would survive if you hid every sign a modern editor had supplied?
+Start with [four matching rows in two real records](studies/corpus-audit/result.md). An editor had already linked the passages. How much of the apparent match would survive if you hid every sign a modern editor had supplied?
 
 **Copy this prompt into your research agent.** You can also [work through the steps yourself](CONTRIBUTING.md).
 
