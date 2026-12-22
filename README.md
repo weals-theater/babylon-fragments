@@ -47,6 +47,41 @@ The first two candidates tie because this baseline ignores line order. Alphabeti
 
 Run `python match.py path/to/case.json` with the structure in [synthetic.json](synthetic.json). Each string is one line of space-separated, normalized sign identifiers. Use a standalone `?` for gaps and withheld readings, preserving empty lines. The script expects prepared input and cannot parse raw ATF transliteration. Its scores count distinct pairs shared by two passages. They are not probabilities.
 
+## Review a weak match
+
+Run the [invented example](review-example.json) with and without annotations.
+
+```sh
+python match.py review-example.json
+python match.py review-example.json --no-review
+```
+
+Look for `"flag": "weak_pair_overlap"` in a hit's `review` field. In this
+example both passages have five distinct pairs. Their only matches,
+`A B` and `B C`, depend on the same middle sign. Inspect the surrounding
+signs and other witnesses before relying on the result. The warning
+leaves all scores, evidence and ranking positions intact. An unmarked
+hit can still be wrong, as [two missed cases in Gilgameš XII](studies/review-flags/result.md) show.
+
+The [BF-17 overlap rule](studies/weak-pair-veto/result.md) applies only
+to a unique winning row with a matching pair exclusive to that row.
+It flags exactly two matches covering less than half of both readings
+when the pairs cannot occupy separate positions in both. Even a rival
+below the display cutoff can prevent exclusivity. The CLI reports
+`query_pairs` and `min_qualifying_candidate_pairs` alongside the reason.
+
+By default each candidate is a different row. For multiple readings of
+one row, add a top-level `candidate_rows` object mapping every candidate
+ID to its row ID (a string or integer). For example, two readings named
+`a` and `b` can share `{"a": 1, "b": 1}`. Ties across rows receive no
+warning. A single qualifying top reading with stronger support protects
+the row. If flagged, all top readings of that row carry the warning,
+even a copy that supplies no exclusive pair of its own.
+In Python, `rank(query, candidates, candidate_rows=rows)` accepts the
+same mapping. Use `review=False` or CLI `--no-review` for the original
+JSON fields. The rule was studied on single lines. Multi-line passages
+keep their boundaries and need separate validation.
+
 ## Starter tasks for contributors and agents
 
 1. **Audit the corpus.** Inspect up to 1,000 eBL records locally. Record the snapshot, stable IDs, line structure and markup for damaged or restored signs. Report exclusions and one synthetic conversion example.
