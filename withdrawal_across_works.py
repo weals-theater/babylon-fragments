@@ -72,7 +72,8 @@ def summarize(works):
                 expected_gains=str(expected), **totals)
 
 
-def run(folder):
+def load_panel(folder):
+    """Verify the anchor and prepare the same strict panel for paired studies."""
     anchor = bf13.run(folder)
     if (anchor["missing_row"]["frozen"], anchor["missing_row"]["gained"],
         anchor["affected_rows"], anchor["expected_gains"]) != (7, 5, 5, "190796/4434705"):
@@ -92,6 +93,11 @@ def run(folder):
         prepared[name] = screen(edition, meta["exclude_library_ids"])
         del edition
     check_split(witnesses)
+    return prepared, controls
+
+
+def run(folder):
+    prepared, controls = load_panel(folder)
     works = {key: dict(screen=audit, **study(data, controls))
              for key, (data, audit) in prepared.items()}
     return dict(control_readings=len(controls), summary=summarize(works), works=works)
