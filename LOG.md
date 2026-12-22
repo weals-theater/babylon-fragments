@@ -9,6 +9,7 @@
 | BF-06 · Gilgameš XII line location | Exploratory · 17 correct in 34 unique suggestions | [Plan](studies/gilgamesh-lines/plan.md) | [Results](studies/gilgamesh-lines/result.md) | Separate implementation on the same edition, specialist review pending |
 | BF-07 · Gilgameš XII winning margin | Exploratory · 9 wrong and 6 correct removed | [Plan](studies/gilgamesh-margin/plan.md) | [Results](studies/gilgamesh-margin/result.md) | Direct rival comparison on the same inputs, specialist review pending |
 | BF-09 · Pair support across two works | Exploratory · XI lost 37 correct and removed 27 wrong locations | [Plan](studies/pair-support/plan.md) | [Results](studies/pair-support/result.md) | Separate enumeration on the same displays, specialist review pending |
+| BF-10 · Gilgameš XI split | Exploratory · grouping changed 20 of 106 shared decisions, line screening at most one | [Plan](studies/xi-split/plan.md) | [Results](studies/xi-split/result.md) | Both published endpoints reproduced and separate enumeration on the same inputs |
 
 ## 2026-12-21 · Initial release
 
