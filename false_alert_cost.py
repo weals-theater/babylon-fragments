@@ -87,8 +87,8 @@ def decide(query, pool):
     return Decision(winner, frozenset(passed), frozenset(exclusive))
 
 
-def blank():
-    return {rule: Counter(dict.fromkeys(FIELDS, 0)) for rule in ("raw", *RULES)}
+def blank(rules=RULES):
+    return {rule: Counter(dict.fromkeys(FIELDS, 0)) for rule in ("raw", *rules)}
 
 
 def tally(counts, target, removed, present, absent, control):
@@ -108,8 +108,8 @@ def tally(counts, target, removed, present, absent, control):
         record["spared"] += induced and correct and not alert
 
 
-def evaluate(readings, controls):
-    counts = blank()
+def evaluate(readings, controls, *, classify=decide, rules=RULES):
+    counts = blank(rules)
     queries = 0
     for q in readings:
         pool = [(r.row, r.tokens) for r in readings if r.family[0] != q.family[0]]
@@ -118,13 +118,13 @@ def evaluate(readings, controls):
             continue
         queries += 1
         available = [(row, t) for row, t in pool if row != q.row]
-        tally(counts, q.row, removed, decide(q.tokens, pool),
-              decide(q.tokens, available), decide(q.tokens, controls))
+        tally(counts, q.row, removed, classify(q.tokens, pool),
+              classify(q.tokens, available), classify(q.tokens, controls))
     return queries, counts
 
 
-def pool_counts(works):
-    total = blank()
+def pool_counts(works, rules=RULES):
+    total = blank(rules)
     for counts in works:
         for rule, record in counts.items():
             total[rule].update(record)
@@ -157,18 +157,23 @@ def held_out(works, percent):
     return dict(totals=totals, selections=selections)
 
 
-def run(folder):
+def panel_counts(folder, *, classify=decide, rules=RULES):
     prepared, controls = load_panel(folder)
     if prepared.keys() != EXPECTED.keys() or len(controls) != 506:
         raise ValueError("BF-15 panel changed")
     works = {}
     for name, (readings, _) in prepared.items():
-        queries, counts = evaluate(readings, controls)
+        queries, counts = evaluate(readings, controls, classify=classify, rules=rules)
         raw, base = counts["raw"], counts["exclusive"]
         if (queries, raw["missing_row"], base["missing_row"], base["induced"],
             raw["missing_work"], base["missing_work"]) != EXPECTED[name]:
             raise ValueError(f"BF-15 counts changed for {name}")
         works[name] = counts
+    return works
+
+
+def run(folder):
+    works = panel_counts(folder)
     return dict(pooled=pool_counts(works.values()), works=works,
                 held_out={cap: held_out(works, cap) for cap in (5, 10)})
 
