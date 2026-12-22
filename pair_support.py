@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from typing import Optional
 
-import gilgamesh_lines as bf06
+import tablet_readings as bf06
 from match import rank
 
 DIGESTS = {

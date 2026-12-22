@@ -1,16 +1,5 @@
 # Research log
 
-## 2026-12-22 · Experiments on published readings
-
-| Study | Status | Plan | Result | Independent check |
-| --- | --- | --- | --- | --- |
-| BF-04 · Adjacent passages | 16 pairs, two known Lamaštu passages recovered in one pair | [Plan](studies/adjacent-passages/plan.md) | [Result](studies/adjacent-passages/result.md) | Separate enumeration on the same data, specialist review pending |
-| BF-05 · Masked retrieval | Exploratory, one retained completion | [Plan](studies/masked-retrieval/plan.md) | [Result](studies/masked-retrieval/result.md) | Same-data direct scan and baseline comparison, expert review pending |
-| BF-06 · Gilgameš XII line location | Exploratory · 17 correct in 34 unique suggestions | [Plan](studies/gilgamesh-lines/plan.md) | [Results](studies/gilgamesh-lines/result.md) | Separate implementation on the same edition, specialist review pending |
-| BF-07 · Gilgameš XII winning margin | Exploratory · 9 wrong and 6 correct removed | [Plan](studies/gilgamesh-margin/plan.md) | [Results](studies/gilgamesh-margin/result.md) | Direct rival comparison on the same inputs, specialist review pending |
-| BF-09 · Pair support across two works | Exploratory · XI lost 37 correct and removed 27 wrong locations | [Plan](studies/pair-support/plan.md) | [Results](studies/pair-support/result.md) | Separate enumeration on the same displays, specialist review pending |
-| BF-10 · Gilgameš XI split | Exploratory · grouping changed 20 of 106 shared decisions, line screening at most one | [Plan](studies/xi-split/plan.md) | [Results](studies/xi-split/result.md) | Both published endpoints reproduced and separate enumeration on the same inputs |
-
 ## 2026-12-21 · Initial release
 
 The first release defines the research question, records sources and includes a runnable check with tests. The initial example is documented in [README.md](README.md). No new research claim has been confirmed.
@@ -21,3 +10,6 @@ Add one dated entry per study. Preserve links to earlier plans and corrections. 
 
 | Study | Status | Plan | Result | Independent check |
 | --- | --- | --- | --- | --- |
+| 2026-12-22 · Disjoint pairs in Gilgameš XI | Exploratory · veto lost 19 correct locations and removed 2 wrong ones | [Plan](studies/disjoint-pairs/plan.md) | [Result](studies/disjoint-pairs/result.md) | Arithmetic checked on the same input. Fresh data and specialist review pending. |
+| 2026-12-22 · BF-09 · Pair support across two works | Exploratory · XI lost 37 correct and removed 27 wrong locations | [Plan](studies/pair-support/plan.md) | [Results](studies/pair-support/result.md) | Separate enumeration on the same displays, specialist review pending |
+| 2026-12-22 · BF-10 · Gilgameš XI split | Exploratory · grouping changed 20 of 106 shared decisions, line screening at most one | [Plan](studies/xi-split/plan.md) | [Results](studies/xi-split/result.md) | Both published endpoints reproduced and separate enumeration on the same inputs |

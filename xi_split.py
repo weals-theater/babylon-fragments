@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from typing import NamedTuple
 
-import gilgamesh_lines as bf06
+import tablet_readings as bf06
 from pair_support import DIGESTS, check_split, choose
 
 

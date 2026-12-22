@@ -3,7 +3,7 @@ from itertools import combinations, product
 import unittest
 
 import pair_support as study
-import gilgamesh_lines as bf06
+import tablet_readings as bf06
 
 
 def choose(query, *pool):

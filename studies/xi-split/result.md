@@ -107,7 +107,9 @@ pools on curator-held works. No textual attribution or join is proposed.
 ## Reproduce
 
 CPython 3.14.6, standard library. Both examples and 53 tests passed on
-this branch. Run from the repository root with the [BF-09 inputs and
+the original branch based on BF-07 through BF-09. With only BF-08 through
+BF-10 integrated, all 35 tests passed and all three reports reproduced.
+Run from the repository root with the [BF-09 inputs and
 credits](../../SOURCES.md#bf-09--two-works-three-displays). Only the two
 files below are needed. The program checks both hashes, both published
 endpoints and the invariant Ištar control. A revised live edition will
