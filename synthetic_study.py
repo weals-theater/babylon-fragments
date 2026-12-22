@@ -66,7 +66,10 @@ def generate(seed):
 
 
 def evaluate(seed, trace=False):
-    references, queries = generate(seed)
+    return score_tables(*generate(seed), seed, trace)
+
+
+def score_tables(references, queries, seed, trace=False):
     original = {work: pairs(lines) for work, lines in references.items()}
     weights = rarity(list(original.values()))
     rng = Random(seed + 20000)
