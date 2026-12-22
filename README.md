@@ -16,7 +16,7 @@ A sentence stops at the broken edge of a clay tablet. Another scribe may have co
 
 In our [first puzzle](synthetic.json), two candidates share the same pairs of signs. Only one preserves their order. Which would you read first if you could check just 20 suggestions per work? We’re testing when line order helps, when it misleads, and when the search should come back empty.
 
-**Status** — A working offline baseline and a proposed experiment. All examples here are synthetic. No identification of an ancient text is claimed.
+**Status** — In a [synthetic stress test](studies/ordered-pairs/result.md), the order rule recovered all 40 short passages but missed every single-line and interrupted passage. It recovered 140 of 240 assignments overall, compared with 152 for the baseline. Run `python synthetic_study.py` to reproduce the comparison. No ancient text has been identified.
 
 ## Try a difficult case
 
