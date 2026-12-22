@@ -1,0 +1,15 @@
+# BF-01 · Does ordering pay for the matches it discards?
+
+## Before inspecting outcomes
+
+**2026-12-21 · AI research assistant · Starter task 3.** This draft extends the [protocol](../../docs/protocol.md). The public reversed tie in synthetic.json and the quick start tests have been seen. No earlier study, open issue or pull request was found. The generated scores and review outcomes have yet to be inspected.
+
+**Prediction.** Two adjacent matching lines should reject reversed distractors and retain short passages. This may improve the mean number correct under a review cap. A blank intervening line or a single surviving line could erase the benefit. Common formulas could consume review slots.
+
+**Material.** Use only original invented tokens generated locally, version 1. Separate development and evaluation by whole works and vocabularies, with seeds 1927 and 2026. Each split has eight indexed works with one reference each. Generate 30 passages per reference and one query per passage. Include each of six conditions once per work, then draw the remaining conditions uniformly with replacement. Use intact, partly damaged, short, interrupted, one-line and formula-bearing passages. Preserve gaps and empty lines. Add one control of matching shape per query from an absent work per block. Allow misleading shared material, including reversals and one ordered collision per block. No witnesses of absent works enter the index. Include every generated case. No imported data, metadata, restorations or real labels are used. This is a software stress test with known construction.
+
+**Comparison.** Follow BF-01 exactly for distinct count, summed rarity and maximum ordered rarity. As a fourth score apply the ordered rule after independently permuting lines within each reference once, retaining query order. Use a separate deterministic stream for permutations and opaque tie IDs. Keep identical candidate pools within each split. Round scores to 12 decimal places. For each method choose the lowest positive observed development score at which at most 10% of absent queries receive any suggestion before capping. Include ties at the cutoff. Abstain everywhere if no cutoff qualifies. Freeze cutoffs before scoring evaluation works.
+
+**Decision.** For each indexed work retain up to 20 qualifying query pairs, descending score then ascending opaque query ID. Count correct assignments, reviewed pairs and recoverable assignments. Report absent-query suggestions before the cap. Give paired differences by work and their range, plus bounds from reordering ties at the cap. A useful result requires a positive mean gain over count, gains in multiple works and no higher absent-query rate. Check whether boundary ties could erase the gain. One assignment changes the mean by 1/8 and one absent query changes its rate by 1/240. Eight designed blocks cannot establish accuracy on historical material.
+
+**Stop** after this one development and evaluation run. Report failures and any deviations. No manual relabeling, tuning on evaluation outcomes or attribution of texts.

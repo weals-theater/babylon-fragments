@@ -20,7 +20,7 @@ def control_rows(edition, controls):
     """Recover display positions for the frozen, already-cleaned control set."""
     expected, _ = bf06.wrong_works(edition, controls)
     rows = []
-    for passage in controls["passages"]:
+    for passage in bf06.retained_passages(edition, controls):
         for offset, tokens in enumerate(passage["lines"]):
             features = bf06.features([s or "?" for s in tokens])
             if len(features) >= 2:

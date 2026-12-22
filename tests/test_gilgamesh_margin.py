@@ -40,6 +40,14 @@ class TestMargin(unittest.TestCase):
             dict(passage, chapter="B")]})
         self.assertEqual([key for key, _ in rows], [("A", 5), ("A", 5), ("B", 5)])
 
+    def test_exclude_related_witness_and_group_before_numbering_controls(self):
+        edition = {"manuscripts": [{"museumNumber": dict(prefix="X", number="1", suffix="")}]}
+        keep = dict(witness="Y", group="Z", chapter="A", start=4,
+                    lines=[["Q", "", "R"], ["A", "B", "C"]])
+        controls = {"passages": [dict(keep, witness="X.1", start=10),
+                                 dict(keep, group="X.1", start=20), keep]}
+        self.assertEqual(margin.control_rows(edition, controls), [(("A", 5), self.two)])
+
     def test_reject_drift_before_second_margin(self):
         with self.assertRaisesRegex(ValueError, "baseline"):
             margin.run({"manuscripts": [], "lines": []}, {"passages": []})
