@@ -25,6 +25,10 @@ The authors report up to 94% top-three retrieval on an artificial-fragment task.
 
 The [source notes](studies/adjacent-passages/sources.md) give the pinned eBL example, the ATF specification, the Penn catalogue, the manuscript concordance and the published alignment used to check the two Lamaštu windows. A related museum number differs across sources. Keep it unresolved in the input.
 
+## BF-06 · Gilgameš XII
+
+[Poem of Gilgameš, Standard Babylonian XII](https://www.ebl.lmu.de/corpus/L/1/4) in the electronic Babylonian Library, edited by Andrew R. George, revised by Geraldina Rozzi and Enrique Jiménez. The edition metadata gives 2022-10-13 as its publication date. BF-06 used a [saved display](https://github.com/mitchhs12/gilgamesh_ds/blob/bb1cda24d10603e2ab37a88efa6af40701b72a68/data/raw/Standard_Babylonian_XII.json) and [nine-work controls and credits](https://github.com/mitchhs12/gilgamesh_ds/tree/bb1cda24d10603e2ab37a88efa6af40701b72a68/data/gaps) from mitchhs12/gilgamesh_ds, retrieved 2026-12-22. The [source project](https://github.com/mitchhs12/gilgamesh_ds/tree/bb1cda24d10603e2ab37a88efa6af40701b72a68) describes its adapted eBL readings as [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). We filtered words and compared literal pairs locally. This repository contains aggregate results and independent code. See the [snapshot hashes](studies/gilgamesh-lines/plan.md).
+
 ## Evidence to share
 
 Prefer museum identifiers, source links, code, counts and line references. Verify image permissions with the relevant collection. Keep original data, access credentials and hidden answer keys outside the public repository.

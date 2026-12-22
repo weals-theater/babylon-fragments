@@ -6,6 +6,7 @@
 | --- | --- | --- | --- | --- |
 | BF-04 · Adjacent passages | 16 pairs, two known Lamaštu passages recovered in one pair | [Plan](studies/adjacent-passages/plan.md) | [Result](studies/adjacent-passages/result.md) | Separate enumeration on the same data, specialist review pending |
 | BF-05 · Masked retrieval | Exploratory, one retained completion | [Plan](studies/masked-retrieval/plan.md) | [Result](studies/masked-retrieval/result.md) | Same-data direct scan and baseline comparison, expert review pending |
+| BF-06 · Gilgameš XII line location | Exploratory · 17 correct in 34 unique suggestions | [Plan](studies/gilgamesh-lines/plan.md) | [Results](studies/gilgamesh-lines/result.md) | Separate implementation on the same edition, specialist review pending |
 
 ## 2026-12-21 · Initial release
 
