@@ -73,3 +73,31 @@ Prefer museum identifiers, source links, code, counts and line references. Verif
 ## BF-02 · Local inspection of a real example
 
 The [input register](studies/corpus-audit/sources.md) identifies the exact eBL file, usage terms, notation, code references and an external join catalogue. Only the analysis code, counts, locators and manual masks are shared.
+
+## BF-15 · Nine works beyond Gilgameš
+
+On 22 December 2026 we accessed the following Standard Babylonian
+editions in the [electronic Babylonian Library](https://www.ebl.lmu.de/corpus/).
+The [input register](studies/withdrawal-across-works/inputs.json) gives
+the display URLs, SHA-256 digests and witness exclusions. The Ištar file
+and the separate Gilgameš XI control are the pinned BF-09 snapshots above.
+
+| Edition | Editors | Revisions |
+| --- | --- | --- |
+| [Poem of Creation I](https://www.ebl.lmu.de/corpus/L/1/2/SB/I) | Adrian C. Heinrich | Zsombor J. Földi, Enrique Jiménez |
+| [Erra Epic I](https://www.ebl.lmu.de/corpus/L/1/5/SB/I) | Enrique Jiménez | Tonio D. N. Mitto, Zsombor J. Földi, Aino Hätinen, Geraldina Rozzi |
+| [Descent of Ištar](https://www.ebl.lmu.de/corpus/L/1/8/SB/-) | Albert Setälä | Zsombor J. Földi, Aino Hätinen, Enrique Jiménez, Geraldina Rozzi |
+| [Theodicy](https://www.ebl.lmu.de/corpus/L/2/1/SB/-) | Adrian C. Heinrich, Tonio Mitto | E. Jiménez |
+| [Righteous Sufferer I](https://www.ebl.lmu.de/corpus/L/2/2/SB/I) | Aino Hätinen | Zsombor J. Földi, Adrian C. Heinrich, Enrique Jiménez, Tonio D. N. Mitto |
+| [Counsels of Wisdom](https://www.ebl.lmu.de/corpus/L/2/3/SB/-) | Zsombor J. Földi | Adrian C. Heinrich, Enrique Jiménez, Tonio D. N. Mitto |
+| [Great Prayer to Šamaš](https://www.ebl.lmu.de/corpus/L/3/4/SB/-) | Geraldina Rozzi | Tonio D. N. Mitto, Adrian C. Heinrich, Enrique Jiménez |
+| [Great Prayer to Nabû](https://www.ebl.lmu.de/corpus/L/3/5/SB/-) | Geraldina Rozzi | Tonio D. N. Mitto, Adrian C. Heinrich, Enrique Jiménez, Aino Hätinen |
+| [Bullussa-rabi’s Hymn to Gula](https://www.ebl.lmu.de/corpus/L/3/7/SB/-) | Zsombor J. Földi | Adrian C. Heinrich, Enrique Jiménez |
+
+See the [eBL corpus description](https://www.ebl.lmu.de/about/corpus)
+and [reuse information](https://www.ebl.lmu.de/about). Observe the
+[CC BY-NC-SA 4.0 terms](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+for eBL readings. We screened literal words, marked gaps and counted
+pairs locally for noncommercial research. Only aggregate results, code,
+source metadata and synthetic examples are included. Keep all downloads,
+translations, images and individual outcomes outside Git.
