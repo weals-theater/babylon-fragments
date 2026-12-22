@@ -26,15 +26,18 @@ def spans(items):
                for item in items)
 
 
-def collect(edition):
+def collect(edition, *, group=bf06.family, exclude=()):
     """Use original array positions even when neighboring records drop out."""
-    families = {m["id"]: bf06.family(m) for m in edition["manuscripts"]
-                if m["type"] == "Library"}
+    families = {m["id"]: group(m) for m in edition["manuscripts"]
+                if m["type"] == "Library" and m["id"] not in exclude}
     readings = []
     counts = Counter()
     for row, line in enumerate(edition["lines"]):
         for v, variant in enumerate(line["variants"]):
             for i, record in enumerate(variant["manuscripts"]):
+                if record["manuscriptId"] in exclude:
+                    counts["excluded_witness"] += 1
+                    continue
                 family = families.get(record["manuscriptId"])
                 if family is None:
                     counts["non_library"] += 1

@@ -1,0 +1,51 @@
+{
+  "creation": {
+    "url": "https://www.ebl.lmu.de/api/texts/L/1/2/chapters/Standard%20Babylonian/I/display",
+    "sha256": "8d6dccea1df4ead3d0932ee84257b6170f848e3c85c8f14723df267c78ff04fa",
+    "exclude_library_ids": [
+      75
+    ]
+  },
+  "erra": {
+    "url": "https://www.ebl.lmu.de/api/texts/L/1/5/chapters/Standard%20Babylonian/I/display",
+    "sha256": "2773c80b38758d3521a5875a043dcf3651cd04a437ac7e351baaff7d24d7ac5a",
+    "exclude_library_ids": []
+  },
+  "ishtar": {
+    "url": "https://www.ebl.lmu.de/api/texts/L/1/8/chapters/Standard%20Babylonian/-/display",
+    "sha256": "6a8e0e96b70f786c89ca5d83bd72f50cac5cd8efa0490685f4d92a6123294055",
+    "exclude_library_ids": []
+  },
+  "theodicy": {
+    "url": "https://www.ebl.lmu.de/api/texts/L/2/1/chapters/Standard%20Babylonian/-/display",
+    "sha256": "83afee6efabfe95dff47b09333ce4115e9af26a8c63075150d4e99adb6e660bc",
+    "exclude_library_ids": []
+  },
+  "ludlul": {
+    "url": "https://www.ebl.lmu.de/api/texts/L/2/2/chapters/Standard%20Babylonian/I/display",
+    "sha256": "0f955e5fa4e169ba288575093dccd6ee7037f63c1feeb67abb3fd96c4fa2d936",
+    "exclude_library_ids": []
+  },
+  "counsels": {
+    "url": "https://www.ebl.lmu.de/api/texts/L/2/3/chapters/Standard%20Babylonian/-/display",
+    "sha256": "0253802aef4fcf049514ef0bde83c6908cc304c82db4f361d8342497aabce080",
+    "exclude_library_ids": []
+  },
+  "shamash": {
+    "url": "https://www.ebl.lmu.de/api/texts/L/3/4/chapters/Standard%20Babylonian/-/display",
+    "sha256": "ca34441f4fe5b8eae6efd31b8608ab97f787556558d6f1356225f4c9bd6b2eda",
+    "exclude_library_ids": []
+  },
+  "nabu": {
+    "url": "https://www.ebl.lmu.de/api/texts/L/3/5/chapters/Standard%20Babylonian/-/display",
+    "sha256": "cb8d8961ae0f20ee4c80a159febb0d09fc13615d9b40a89327b67c54235df5f1",
+    "exclude_library_ids": []
+  },
+  "gula": {
+    "url": "https://www.ebl.lmu.de/api/texts/L/3/7/chapters/Standard%20Babylonian/-/display",
+    "sha256": "cbf30f0b11e193688fa37b27db5edcfeb212902dda83ce7a086fe39ad872c115",
+    "exclude_library_ids": [
+      18
+    ]
+  }
+}
