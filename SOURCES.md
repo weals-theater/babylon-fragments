@@ -55,3 +55,7 @@ distributed.
 ## Evidence to share
 
 Prefer museum identifiers, source links, code, counts and line references. Verify image permissions with the relevant collection. Keep original data, access credentials and hidden answer keys outside the public repository.
+
+## BF-02 · Local inspection of a real example
+
+The [input register](studies/corpus-audit/sources.md) identifies the exact eBL file, usage terms, notation, code references and an external join catalogue. Only the analysis code, counts, locators and manual masks are shared.

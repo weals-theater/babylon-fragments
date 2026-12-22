@@ -1,0 +1,5 @@
+# BF-02 · Diagnostic added after the format check
+
+21 December 2026. The first pass found that skipping blank, @, $, # and // rows produces the same number of candidate text rows as splitting the sign field on literal newlines, including trailing empty entries, on all 1,000 records. This check by itself cannot establish adjacency.
+
+Before counting the following cases, add a secondary check. Count consecutive code rows separated in ATF by a structural @ heading (including sides and columns), a $ line containing the word "missing" or "broken", or both. Give a separate count when both rows have at least one adjacent non-X, non-? code pair. Also count empty code rows and the records where a final empty row would be lost with splitlines(). A nonzero count would show that mere agreement in row counts cannot warrant treating every neighboring code row as adjacent text. These are review flags. They do not establish that a sign or line actually intervenes. Ordinary rulings alone do not trigger the rule. No scoring or frequency extrapolation.

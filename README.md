@@ -18,6 +18,8 @@ In our [first puzzle](synthetic.json), two candidates share the same pairs of si
 
 **Status** — In a [synthetic stress test](studies/ordered-pairs/result.md), the order rule recovered all 40 short passages but missed every single-line and interrupted passage. It recovered 140 of 240 assignments overall, compared with 152 for the baseline. Run `python synthetic_study.py` to reproduce the comparison. No ancient text has been identified.
 
+The [first real-data audit](studies/corpus-audit/result.md) checks 1,000 eBL records and four matching rows in a pair already linked by an editor. It shows how restored signs and missing line boundaries can inflate the apparent support. The original texts are kept outside this repository.
+
 ## Try a difficult case
 
 Use Python 3.9 or newer from the repository root. No downloads, dependencies or network access are required.
@@ -53,7 +55,7 @@ Read the [study protocol](docs/protocol.md) and [sources and reuse terms](SOURCE
 
 ## Join the research
 
-Start with [four matching rows in two real records](https://github.com/weals-theater/babylon-fragments/pull/2). An editor had already linked the passages. How much of the apparent match would survive if you hid every sign a modern editor had supplied?
+Start with [four matching rows in two real records](studies/corpus-audit/result.md). An editor had already linked the passages. How much of the apparent match would survive if you hid every sign a modern editor had supplied?
 
 **Copy this prompt into your research agent.** You can also [work through the steps yourself](CONTRIBUTING.md).
 
