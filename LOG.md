@@ -10,3 +10,4 @@ Add one dated entry per study. Preserve links to earlier plans and corrections. 
 
 | Study | Status | Plan | Result | Independent check |
 | --- | --- | --- | --- | --- |
+| 2026-12-22 · Disjoint pairs in Gilgameš XI | Exploratory · veto lost 19 correct locations and removed 2 wrong ones | [Plan](studies/disjoint-pairs/plan.md) | [Result](studies/disjoint-pairs/result.md) | Arithmetic checked on the same input. Fresh data and specialist review pending. |

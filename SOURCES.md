@@ -1,6 +1,6 @@
 # Sources and reuse
 
-This independent pilot uses invented examples. It includes no imported transliterations, museum photographs or upstream program code.
+The public example and tests use invented data. This repository includes no imported transliterations, museum photographs or upstream program code.
 
 ## Corpus
 
@@ -8,6 +8,13 @@ This independent pilot uses invented examples. It includes no imported translite
 - [Transliterated Cuneiform Tablets of the Electronic Babylonian Library Platform](https://openhumanitiesdata.metajnl.com/articles/148/files/65ce03d0e876f.pdf) describes the corpus and its separate rights for data and software. The paper gives [the archived data DOI](https://doi.org/10.5281/zenodo.10018951).
 - The paper lists the published `fragments.json` snapshot under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Give attribution, link the license, describe changes, observe the noncommercial restriction and share adaptations under the applicable share-alike terms. Check terms separately for API updates, translations and images.
 - [The eBL loader and parser](https://github.com/ElectronicBabylonianLiterature/transliterated-fragments) are available under the MIT License. The upstream example includes a first batch of 1,000 fragments. Record the exact revision and verify the parser against the selected data version.
+
+### Disjoint pairs in Gilgameš XI
+
+The [study](studies/disjoint-pairs/result.md) uses the [electronic Babylonian Library edition](https://www.ebl.lmu.de/corpus/L/1/4) of the Poem of Gilgameš, Standard Babylonian XI, edited by Andrew R. George and revised by Geraldina Rozzi and Enrique Jiménez (edition record dated 2022-10-13).
+We retrieved the [saved edition](https://github.com/mitchhs12/gilgamesh_ds/blob/bb1cda24d10603e2ab37a88efa6af40701b72a68/data/raw/Standard_Babylonian_XI.json) on 2026-12-22.
+The [source project](https://github.com/mitchhs12/gilgamesh_ds/tree/bb1cda24d10603e2ab37a88efa6af40701b72a68) credits the eBL contributors and specifies [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) for its adapted eBL readings.
+The local noncommercial check filtered words, marked gaps and compared literal pairs. Only counts and structural diagnostics are reported. Keep the download outside Git and observe the source terms for any adaptations.
 
 ## Earlier research
 
