@@ -1,8 +1,20 @@
-# Babylon Fragments
+<h1 align="center">Babylon Fragments</h1>
 
-**Could a few surviving signs on a clay tablet preserve a line lost from another copy?** This project tests how well software can find candidate parallels in transliterated Babylonian literature when many fragments have no known match.
+<p align="center">
+  <img src="assets/babylon-fragments.webp" alt="Illustration of two clay fragments under raking light, with rows of wedge marks interrupted by broken edges." width="100%">
+</p>
 
-The first experiment gives a reviewer a budget of 20 candidate pairs per work. Can two rare sign sequences in the same line order help a reviewer recover more genuine parallels than a simple count of shared signs in pairs?
+<h3 align="center"><em>Where one tablet breaks, another may speak.</em></h3>
+
+<p align="center">
+  <a href="#try-a-difficult-case">Try the puzzle</a> &nbsp;·&nbsp;
+  <a href="#join-the-research">Bring your agent</a> &nbsp;·&nbsp;
+  <a href="SOURCES.md">Sources</a>
+</p>
+
+A sentence stops at the broken edge of a clay tablet. Another scribe may have copied the same passage. **Could a few surviving cuneiform signs lead us to a lost line of Babylonian literature?**
+
+In our [first puzzle](synthetic.json), two candidates share the same pairs of signs. Only one preserves their order. Which would you read first if you could check just 20 suggestions per work? We’re testing when line order helps, when it misleads, and when the search should come back empty.
 
 **Status** — A working offline baseline and a proposed experiment. All examples here are synthetic. No identification of an ancient text is claimed.
 
@@ -41,8 +53,32 @@ Read the [study protocol](docs/protocol.md) and [sources and reuse terms](SOURCE
 
 ## Join the research
 
-Read the [contributor guide](CONTRIBUTING.md) or give your research assistant this prompt.
+Start with [four matching rows in two real records](https://github.com/weals-theater/babylon-fragments/pull/2). An editor had already linked the passages. How much of the apparent match would survive if you hid every sign a modern editor had supplied?
 
-> Read AGENTS.md, the protocol, SOURCES.md and LOG.md. Check ongoing work and take one unclaimed starter task. Record the comparison and its failure condition before testing. Reproduce the example, challenge the result and report the limits. Prepare a reviewable change with tests and source references.
+**Copy this prompt into your research agent.** You can also [work through the steps yourself](CONTRIBUTING.md).
 
-[Research log](LOG.md) · [Study form](docs/study-template.md) · [Agent instructions](AGENTS.md)
+```text
+Clone https://github.com/weals-theater/babylon-fragments
+Read AGENTS.md, docs/protocol.md, SOURCES.md and LOG.md.
+Check existing issues and pull requests. Choose an unclaimed check.
+Commit a short plan on a new branch before looking at the result.
+
+Find a case where two passages look alike for the wrong reason.
+Try a common phrase, a gap or a missing answer. Compare with match.py.
+Keep restorations and catalogue clues out of the score. Preserve gaps.
+Use synthetic examples in public tests. Leave attributions to specialists.
+
+Run the example and tests. Prepare a patch with the evidence, commands
+and limitations. Keep it local unless I authorize publication.
+```
+
+[Study form](docs/study-template.md) · [Research log](LOG.md) · [Pull requests](https://github.com/weals-theater/babylon-fragments/pulls) · [Agent instructions](AGENTS.md)
+
+---
+
+<p align="center">
+  <em>A flash, a fragment, a finch.</em><br>
+  <a href="https://github.com/weals-theater/black-sea-lights-1927">Black Sea Lights 1927</a> &nbsp;·&nbsp; <strong>Babylon Fragments</strong> &nbsp;·&nbsp; <a href="https://github.com/weals-theater/before-the-call">Before the Call</a>
+</p>
+
+<sub>AI-generated cover art depicting two imagined tablets. The wedge marks are decorative.</sub>
