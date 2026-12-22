@@ -3,7 +3,7 @@ import argparse
 from collections import Counter
 import json
 from pathlib import Path
-from typing import NamedTuple
+from typing import NamedTuple, Optional
 
 from false_alert_cost import EXPECTED
 from neighbor_context import FIELDS, compare, search, window
@@ -54,6 +54,12 @@ def blank():
 class Decision(NamedTuple):
     score: int
     metrics: dict
+    winner: Optional[int] = None
+
+    @classmethod
+    def from_hit(cls, hit, metrics):
+        """Only the predicted location is available to the review queue."""
+        return cls(hit.score, metrics, hit.qualified[0].row if hit.qualified else None)
 
 
 class Trial(NamedTuple):
@@ -85,8 +91,8 @@ def trials(panel, control):
         correct = bool(present.qualified) and present.qualified[0].row == q.row
         restored = set().union(*(features(r.tokens) for r in removed))
         induced = bool(missing.exclusive) and missing.exclusive <= restored
-        yield Trial(index, q.row, Decision(present.score, original),
-                    Decision(missing.score, absent), Decision(other.score, foreign),
+        yield Trial(index, q.row, Decision.from_hit(present, original),
+                    Decision.from_hit(missing, absent), Decision.from_hit(other, foreign),
                     correct, induced)
 
 

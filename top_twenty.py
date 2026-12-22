@@ -4,7 +4,7 @@ from fractions import Fraction
 from hashlib import sha256
 import json
 from pathlib import Path
-from typing import NamedTuple
+from typing import NamedTuple, Optional
 
 import two_sided_context as bf21
 
@@ -17,6 +17,7 @@ class Suggestion(NamedTuple):
     key: bytes
     score: int
     confirmed: bool
+    location: Optional[tuple] = None
 
 
 def assignment(index):
@@ -93,7 +94,13 @@ def totals(queues):
                 mean_gain=str(Fraction(sum(deltas), len(deltas))) if deltas else None)
 
 
-def queues(name, sample, assignments):
+class Queue(NamedTuple):
+    items: list
+    correct: dict
+    withdrawn: set
+
+
+def build_queues(name, sample, assignments):
     """Select the mixed arm before checking whether it supplied a suggestion."""
     present, mixed, missing, foreign = [], [], [], []
     correct, withdrawn = {}, set()
@@ -103,21 +110,32 @@ def queues(name, sample, assignments):
             correct[key] = name, trial.row
         if mask:
             withdrawn.add(key)
-        for decision, target in ((trial.present, present), (trial.missing, missing),
-                                 (trial.other, foreign)):
+        selected = missing if mask else present
+        for decision, target, reference in ((trial.present, present, name),
+                                            (trial.missing, missing, name),
+                                            (trial.other, foreign, "XI")):
             if decision.metrics:
-                target.append(Suggestion(key, decision.score, decision.metrics["both"]))
-        chosen = trial.missing if mask else trial.present
-        if chosen.metrics:
-            mixed.append(Suggestion(key, chosen.score, chosen.metrics["both"]))
+                item = Suggestion(key, decision.score, decision.metrics["both"],
+                                  (reference, decision.winner))
+                target.append(item)
+                if target is selected:
+                    mixed.append(item)
     labels = {k: v for k, v in correct.items() if k not in withdrawn}
-    work = dict(queries=len(sample), masked=len(withdrawn),
-                present=compare(present, correct, set()), mixed=compare(mixed, labels, withdrawn),
-                missing_row=compare(missing, {}, {x.key for x in missing}))
-    return work, present, correct, foreign
+    return dict(present=Queue(present, correct, set()), mixed=Queue(mixed, labels, withdrawn),
+                missing_row=Queue(missing, {}, {x.key for x in missing}),
+                missing_work=Queue(foreign, {}, set()))
 
 
-def run(folder):
+def queues(name, sample, assignments):
+    groups = build_queues(name, sample, assignments)
+    present = groups["present"]
+    work = dict(queries=len(sample), masked=len(groups["mixed"].withdrawn),
+                present=compare(*present), mixed=compare(*groups["mixed"]),
+                missing_row=compare(*groups["missing_row"]))
+    return work, present.items, present.correct, groups["missing_work"].items
+
+
+def load_trials(folder):
     panels, control = bf21.load_panels(folder)
     if tuple(panels) != REGISTER_ORDER:
         raise ValueError("Register order changed the assignment of opaque IDs")
@@ -125,22 +143,29 @@ def run(folder):
     if len({key for key, _ in assignments}) != len(assignments):
         raise ValueError("Opaque IDs must be distinct")
     offset = 0
-    works, earlier, correct = {}, {}, {}
-    present, foreign = [], []
+    batches, earlier = {}, {}
     for name, panel in panels.items():
         size = len(panel.centers)
         sample = list(bf21.trials(panel, control))
         earlier[name] = bf21.tally(size, sample)
-        work, candidates, labels, other = queues(name, sample, assignments[offset:offset + size])
-        works[name] = work
-        present.extend(candidates)
-        correct.update(labels)
-        foreign.extend(other)
+        batches[name] = sample, assignments[offset:offset + size]
         offset += size
 
     counts = bf21.report(earlier)["pooled"]["counts"]
     if tuple(counts[k]["both"] for k in bf21.FIELDS) != (242, 0, 0, 0, 0):
         raise ValueError("BF-21 confirmation counts changed")
+    return batches
+
+
+def run(folder):
+    works, correct = {}, {}
+    present, foreign = [], []
+    for name, (sample, assignments) in load_trials(folder).items():
+        work, candidates, labels, other = queues(name, sample, assignments)
+        works[name] = work
+        present.extend(candidates)
+        correct.update(labels)
+        foreign.extend(other)
     summary = {arm: totals(w[arm] for w in works.values())
                for arm in ("present", "mixed", "missing_row")}
     primary = summary["present"]
