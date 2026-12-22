@@ -8,7 +8,7 @@ from pathlib import Path
 from neighbor_context import FIELDS, compare, neighbors, search, verdict, window
 from pair_support import DIGESTS, check_split
 from tablet_readings import features, read_snapshot
-from withdrawal_across_works import provenance
+from withdrawal_across_works import provenance, screen
 from xi_split import collect
 
 
@@ -28,10 +28,12 @@ class Panel:
                 if r.family != family and r.row != removed}
 
 
-def prepare(edition, *, control=False):
-    original, _ = collect(edition, group=provenance)
-    centers = [r for r in original if control or not r.spanning]
-    expanded, _ = collect(edition, group=provenance, minimum_pairs=1)
+def prepare(edition, *, control=False, exclude=()):
+    if control:  # The earlier Ištar control alone keeps spanning centers.
+        centers, _ = collect(edition, exclude=exclude, group=provenance)
+    else:
+        centers, _ = screen(edition, exclude=exclude)
+    expanded, _ = collect(edition, exclude=exclude, group=provenance, minimum_pairs=1)
     context = {r.key: r for r in expanded if not r.spanning}
     return Panel(centers, context, neighbors(edition, expanded))
 
