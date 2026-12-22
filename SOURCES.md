@@ -17,6 +17,10 @@ The authors report up to 94% top-three retrieval on an artificial-fragment task.
 
 [The authors’ n-gram matcher](https://github.com/ElectronicBabylonianLiterature/ngram-matcher) is a reference for a future comparison. Our small pair-count baseline was written independently. Check the terms of the precise upstream release before redistributing any part of that implementation.
 
+## BF-04 · Adjacent passages
+
+The [source notes](studies/adjacent-passages/sources.md) give the pinned eBL example, the ATF specification, the Penn catalogue, the manuscript concordance and the published alignment used to check the two Lamaštu windows. A related museum number differs across sources. Keep it unresolved in the input.
+
 ## Evidence to share
 
 Prefer museum identifiers, source links, code, counts and line references. Verify image permissions with the relevant collection. Keep original data, access credentials and hidden answer keys outside the public repository.

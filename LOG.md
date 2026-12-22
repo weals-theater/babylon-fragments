@@ -1,5 +1,11 @@
 # Research log
 
+## 2026-12-22 · Experiments on published readings
+
+| Study | Status | Plan | Result | Independent check |
+| --- | --- | --- | --- | --- |
+| BF-04 · Adjacent passages | 16 pairs, two known Lamaštu passages recovered in one pair | [Plan](studies/adjacent-passages/plan.md) | [Result](studies/adjacent-passages/result.md) | Separate enumeration on the same data, specialist review pending |
+
 ## 2026-12-21 · Initial release
 
 The first release defines the research question, records sources and includes a runnable check with tests. The initial example is documented in [README.md](README.md). No new research claim has been confirmed.
