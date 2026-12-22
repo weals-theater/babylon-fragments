@@ -1,0 +1,8 @@
+{
+  "description": "Invented example of a weak two-pair winner",
+  "query": ["A B C D E F"],
+  "candidates": {
+    "compact": ["A B C X Y Z"],
+    "rival": ["D E X"]
+  }
+}
