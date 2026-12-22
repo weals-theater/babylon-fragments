@@ -26,8 +26,10 @@ def spans(items):
                for item in items)
 
 
-def collect(edition, *, group=bf06.family, exclude=()):
+def collect(edition, *, group=bf06.family, exclude=(), minimum_pairs=2):
     """Use original array positions even when neighboring records drop out."""
+    if minimum_pairs < 1:
+        raise ValueError("minimum_pairs must be positive")
     families = {m["id"]: group(m) for m in edition["manuscripts"]
                 if m["type"] == "Library" and m["id"] not in exclude}
     readings = []
@@ -50,7 +52,7 @@ def collect(edition, *, group=bf06.family, exclude=()):
                 spanning = spans(items)
                 counts["spanning"] += spanning
                 tokens = tuple(s for word in items for s in bf06.literal(word))
-                if len(bf06.features(tokens)) < 2:
+                if len(bf06.features(tokens)) < minimum_pairs:
                     counts["short_including_empty"] += 1
                     continue
                 readings.append(Reading((row, v, i), family, tokens, spanning))
