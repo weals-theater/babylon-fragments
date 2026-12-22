@@ -1,6 +1,6 @@
 # Sources and reuse
 
-This independent pilot uses invented examples. It includes no imported transliterations, museum photographs or upstream program code.
+The public example and tests use invented data. This repository includes no imported transliterations, museum photographs or upstream program code.
 
 ## Generated cases
 
@@ -13,6 +13,13 @@ This independent pilot uses invented examples. It includes no imported translite
 - The paper lists the published `fragments.json` snapshot under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Give attribution, link the license, describe changes, observe the noncommercial restriction and share adaptations under the applicable share-alike terms. Check terms separately for API updates, translations and images.
 - [The eBL loader and parser](https://github.com/ElectronicBabylonianLiterature/transliterated-fragments) are available under the MIT License. The upstream example includes a first batch of 1,000 fragments. Record the exact revision and verify the parser against the selected data version.
 
+### Disjoint pairs in Gilgameš XI
+
+The [study](studies/disjoint-pairs/result.md) uses the [electronic Babylonian Library edition](https://www.ebl.lmu.de/corpus/L/1/4) of the Poem of Gilgameš, Standard Babylonian XI, edited by Andrew R. George and revised by Geraldina Rozzi and Enrique Jiménez (edition record dated 2022-10-13).
+We retrieved the [saved edition](https://github.com/mitchhs12/gilgamesh_ds/blob/bb1cda24d10603e2ab37a88efa6af40701b72a68/data/raw/Standard_Babylonian_XI.json) on 2026-12-22.
+The [source project](https://github.com/mitchhs12/gilgamesh_ds/tree/bb1cda24d10603e2ab37a88efa6af40701b72a68) credits the eBL contributors and specifies [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) for its adapted eBL readings.
+The local noncommercial check filtered words, marked gaps and compared literal pairs. Only counts and structural diagnostics are reported. Keep the download outside Git and observe the source terms for any adaptations.
+
 ## Earlier research
 
 Fabian Simonjetz, Jussi Laasonen, Yunus Cobanoglu, Alexander Fraser and Enrique Jiménez, 2024. [Reconstruction of Cuneiform Literary Texts as Text Matching](https://aclanthology.org/2024.lrec-main.1197/) · [Paper](https://aclanthology.org/2024.lrec-main.1197.pdf).
@@ -20,6 +27,30 @@ Fabian Simonjetz, Jussi Laasonen, Yunus Cobanoglu, Alexander Fraser and Enrique 
 The authors report up to 94% top-three retrieval on an artificial-fragment task. Separately, an expert reviewed 300 candidates for *Maqlû* and identified three previously unrecognized manuscripts. The first figure does not estimate the chance that a new catalogue suggestion is correct.
 
 [The authors’ n-gram matcher](https://github.com/ElectronicBabylonianLiterature/ngram-matcher) is a reference for a future comparison. Our small pair-count baseline was written independently. Check the terms of the precise upstream release before redistributing any part of that implementation.
+
+## BF-09 · Two works, three displays
+
+[BF-09](studies/pair-support/result.md) compares the following electronic
+Babylonian Library editions, accessed 22 December 2026.
+
+- [Poem of Gilgameš XI](https://www.ebl.lmu.de/corpus/L/1/4/SB/XI) and
+  [XII](https://www.ebl.lmu.de/corpus/L/1/4/SB/XII), edited by Andrew R. George,
+  revised by Geraldina Rozzi and Enrique Jiménez. The two saved displays come
+  from [mitchhs12/gilgamesh_ds](https://github.com/mitchhs12/gilgamesh_ds/tree/bb1cda24d10603e2ab37a88efa6af40701b72a68/data/raw).
+- [Descent of Ištar](https://www.ebl.lmu.de/corpus/L/1/8/SB/-), edited by
+  Albert Setälä, revised by Zsombor J. Földi, Aino Hätinen, Enrique Jiménez
+  and Geraldina Rozzi. We retrieved the
+  [display](https://www.ebl.lmu.de/api/texts/L/1/8/chapters/Standard%20Babylonian/-/display)
+  directly to apply the same word exclusions to both works.
+
+The [plan](studies/pair-support/plan.md) records the exact files and hashes.
+See the [eBL corpus description](https://www.ebl.lmu.de/about/corpus) and
+[eBL reuse information](https://www.ebl.lmu.de/about). Respect the
+[CC BY-NC-SA 4.0 terms](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+for eBL readings. The study filtered words and compared sign positions
+locally for noncommercial research. Only code, invented examples and
+aggregates are included. No translations, images or source readings are
+distributed.
 
 ## Evidence to share
 

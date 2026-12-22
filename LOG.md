@@ -11,3 +11,7 @@ Add one dated entry per study. Preserve links to earlier plans and corrections. 
 | Study | Status | Plan | Result | Independent check |
 | --- | --- | --- | --- | --- |
 | 2026-12-21 · BF-01 ordered pairs | Synthetic test complete · prediction failed | [Plan](studies/ordered-pairs/plan.md) | [Result](studies/ordered-pairs/result.md) | Pending |
+| 2026-12-22 · Disjoint pairs in Gilgameš XI | Exploratory · veto lost 19 correct locations and removed 2 wrong ones | [Plan](studies/disjoint-pairs/plan.md) | [Result](studies/disjoint-pairs/result.md) | Arithmetic checked on the same input. Fresh data and specialist review pending. |
+| 2026-12-22 · BF-09 · Pair support across two works | Exploratory · XI lost 37 correct and removed 27 wrong locations | [Plan](studies/pair-support/plan.md) | [Results](studies/pair-support/result.md) | Separate enumeration on the same displays, specialist review pending |
+| 2026-12-22 · BF-10 · Gilgameš XI split | Exploratory · grouping changed 20 of 106 shared decisions, line screening at most one | [Plan](studies/xi-split/plan.md) | [Results](studies/xi-split/result.md) | Both published endpoints reproduced and separate enumeration on the same inputs |
+| 2026-12-22 · BF-11 · Search pool size | Exploratory · 18 false alerts against 19.48 expected at equal row count | [Plan](studies/pool-size/plan.md) | [Results](studies/pool-size/result.md) | Separate weighted enumeration on the same input |
