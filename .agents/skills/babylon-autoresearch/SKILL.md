@@ -87,6 +87,10 @@ Write `studies/<slug>/result.md` with the plan link, exact commands,
 versions, exclusions, numerators, denominators, controls, uncertainty,
 independent check and next decisive observation. Link both files from
 [LOG.md](../../../LOG.md). Credit new sources in [SOURCES.md](../../../SOURCES.md).
+Update the research status in [README.md](../../../README.md) with each
+study. If a finding changes what readers should conclude, weave it into
+[What we found](../../../README.md#what-we-found) with a link to the
+result and its main limitation. Verify the summary against the data.
 Leave identifications to specialists. Verify the patch from a clean
 copy of the recorded base where possible.
 
