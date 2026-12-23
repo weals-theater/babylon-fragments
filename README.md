@@ -21,7 +21,7 @@ Without using titles or catalogue clues, our search matched [two passages from *
 
 In a [test across ten Babylonian works](studies/batch-transfer/result.md), we reviewed up to 20 suggestions per work. Moving repeated suggestions down the list helped us correctly locate **85 distinct lines instead of 67**. Both rankings gave us 122 correct matches out of 131 suggestions. When we hid some of the answers, the same change cost us one correct match.
 
-A [five-point limit](studies/five-points/result.md) kept **16 of the 18 extra lines**. With some answers hidden, we found both extra lines and recovered the lost match in the original order. When we varied the order of tied suggestions, five points gave fewer correct matches than score order in 83 of 100 trials. [Compare the limits](#how-far-can-a-repeat-move).
+How far should we move a repeat down the list? A [five-point limit on the score gap](studies/five-points/result.md) kept **16 of the 18 extra lines**. Allowing [a sixth point](studies/six-points/result.md) added one more. With some answers hidden, both limits covered 80 lines, but the sixth point cost one correct match. Both changes came from a single work, *Marduk’s Address to the Demons*. [Compare the limits](#how-far-can-a-repeat-move).
 
 ## How we test the search
 
@@ -160,6 +160,7 @@ in the original order. We then hid the answer for some queries.
 | [3 points](studies/three-points/result.md) | 79 | 79 | 103/122 | 0 / 50 |
 | [4 points](studies/four-points/result.md) | 81 | 80 | 103/122 | 0 / 83 |
 | [5 points](studies/five-points/result.md) | 83 | 80 | 103/122 | 0 / 83 |
+| [6 points](studies/six-points/result.md) | 84 | 80 | 102/122 | 25 / 96 |
 | Unrestricted (default) | 85 | 80 | 102/122 | 25 / 96 |
 
 The last column shows how often each rule gave fewer correct matches
@@ -167,6 +168,11 @@ than score order when we changed the order of tied suggestions. We used
 the same tie order for every rule in each trial. These counts measure
 sensitivity to ties on the same material. They cannot predict the error
 rate on a new work.
+
+At five points, changing the tie order exposed losses in 83 of 100
+trials with answers hidden. At six, that rose to 96. The [next test](studies/six-points/result.md#attainable-coverage-and-controls)
+is to give every query for a work the same incomplete reference text
+and check the matches against fresh labels.
 
 ## Starter tasks for contributors and agents
 
