@@ -21,7 +21,7 @@ Without using titles or catalogue clues, our search matched [two passages from *
 
 In a [test across ten Babylonian works](studies/batch-transfer/result.md), we reviewed up to 20 suggestions per work. Moving repeated suggestions down the list helped us correctly locate **85 distinct lines instead of 67**. Both rankings gave us 122 correct matches out of 131 suggestions. When we hid some of the answers, the same change cost us one correct match.
 
-How far can we move a repeat without risking a good match? A [one-point limit](studies/one-point/result.md) kept **5 of the 18 extra lines**. With some answers hidden, we recovered the lost match but gained no lines over score order. [Compare the limits](#how-far-can-a-repeat-move).
+A [two-point limit](studies/two-points/result.md) kept **8 of the 18 extra lines**. With some answers hidden, the result depended on which tied suggestion came first. In 50 of 100 alternative orders we gained a line. In the other 50 we lost a correct match. [Compare the limits](#how-far-can-a-repeat-move).
 
 ## How we test the search
 
@@ -156,6 +156,7 @@ in the original order. We then hid the answer for some queries.
 | None (score order) | 67 | 78 | 103/122 | Reference |
 | [Equal scores](studies/equal-scores/result.md) | 69 | 78 | 103/122 | 0 / 0 |
 | [1 point](studies/one-point/result.md) | 72 | 78 | 103/122 | 0 / 0 |
+| [2 points](studies/two-points/result.md) | 75 | 79 | 103/122 | 0 / 50 |
 | Unrestricted (default) | 85 | 80 | 102/122 | 25 / 96 |
 
 The last column shows how often each rule gave fewer correct matches
