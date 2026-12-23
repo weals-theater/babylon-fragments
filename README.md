@@ -21,7 +21,7 @@ Without using titles or catalogue clues, our search matched [two passages from *
 
 In a [test across ten Babylonian works](studies/batch-transfer/result.md), we reviewed up to 20 suggestions per work. Moving repeated suggestions down the list helped us correctly locate **85 distinct lines instead of 67**. Both rankings gave us 122 correct matches out of 131 suggestions. When we hid some of the answers, the same change cost us one correct match.
 
-How soon does a reader see more distinct lines? A [seven-point limit on the score gap](studies/seven-points/result.md) kept **all 18 extra lines**. [Allowing eight points](studies/eight-points/result.md) brought some lines forward. In the *Syncretistic Hymn to Gula*, the first ten suggestions covered **ten different lines instead of nine**. All ten matches were correct either way. By the twentieth suggestion both limits covered the same 17 lines. [Compare the limits](#how-far-can-a-repeat-move).
+What if a reader stops early? In the *Syncretistic Hymn to Gula*, [raising the limit from eight to nine points](studies/nine-points/result.md) swapped suggestions 15 and 16. The first 15 matches were all correct either way, but now they covered **15 different lines instead of 14**. By the twentieth suggestion both lists covered the same 17 lines. [Compare the limits](#how-far-can-a-repeat-move).
 
 ## How we test the search
 
@@ -163,6 +163,7 @@ in the original order. We then hid the answer for some queries.
 | [6 points](studies/six-points/result.md) | 84 | 80 | 102/122 | 25 / 96 |
 | [7 points](studies/seven-points/result.md) | 85 | 80 | 102/122 | 25 / 96 |
 | [8 points](studies/eight-points/result.md) | 85 | 80 | 102/122 | 25 / 96 |
+| [9 points](studies/nine-points/result.md) | 85 | 80 | 102/122 | 25 / 96 |
 | Unrestricted (default) | 85 | 80 | 102/122 | 25 / 96 |
 
 The last column shows how often each rule gave fewer correct matches
@@ -171,20 +172,23 @@ the same tie order for every rule in each trial. These counts measure
 sensitivity to ties on the same material. They cannot predict the error
 rate on a new work.
 
-A seven-point limit was enough to match the unrestricted selection
-in every full list. Smaller limits missed some lines. Raising the limit
-to eight changed 14 positions in the hymns to Marduk and Gula. With
-all answers available, a reader who stopped early would see more
-distinct lines at 10 of the 123 possible stopping points across the
-ten works. The unrestricted rule still beat the eight-point limit at
-six of those 123 points.
+A [seven-point limit](studies/seven-points/result.md) kept all 18
+extra lines and matched the unrestricted selection in every full list.
+A wider gap could still bring a line forward. With all answers available,
+we checked 123 ways to stop early across the ten works. Moving from
+[seven to eight points](studies/eight-points/result.md) improved coverage
+at ten stopping points. Moving from [eight to nine](studies/nine-points/result.md)
+improved it at one. Compared with the nine-point limit, unrestricted
+search still showed one more line after 9–11 reviews in the hymn to
+Marduk and after 16–17 in the hymn to Gula.
 
-With some answers hidden, both limits kept 80 lines and missed the same
-correct match in *Marduk’s Address to the Demons*. Five points kept
-that match in the original order but lost to score order in 83 of 100
-alternative orders. The [next test](studies/eight-points/result.md#data-and-controls)
-is to give every query for a work the same incomplete reference text
-and check the matches against fresh labels.
+With some answers hidden, the seven-, eight- and nine-point limits
+all covered 80 lines and missed the same correct match in *Marduk’s
+Address to the Demons*. Five points kept that match in the original
+order but lost to score order in 83 of 100 alternative orders. The
+[next test](studies/nine-points/result.md#data-and-limits) is to give
+every query for a work the same incomplete reference text and check
+the matches against fresh labels.
 
 ## Starter tasks for contributors and agents
 
