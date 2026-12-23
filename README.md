@@ -21,7 +21,7 @@ Without using titles or catalogue clues, our search matched [two passages from *
 
 In a [test across ten Babylonian works](studies/batch-transfer/result.md), we reviewed up to 20 suggestions per work. Moving repeated suggestions down the list helped us correctly locate **85 distinct lines instead of 67**. Both rankings gave us 122 correct matches out of 131 suggestions. When we hid some of the answers, the same change cost us one correct match.
 
-How far should we move a repeat down the list? A [five-point limit on the score gap](studies/five-points/result.md) kept **16 of the 18 extra lines**. Allowing [a sixth point](studies/six-points/result.md) added one more. With some answers hidden, both limits covered 80 lines, but the sixth point cost one correct match. Both changes came from a single work, *Marduk’s Address to the Demons*. [Compare the limits](#how-far-can-a-repeat-move).
+How far does a repeat need to move? A [seven-point limit on the score gap](studies/seven-points/result.md) kept **all 18 extra lines**. The last came from the *Syncretistic Hymn to Gula*, where a new line took the place of a repeat and all 20 matches stayed correct. With some answers hidden, the six- and seven-point limits both covered 80 lines. Both missed the same correct match in *Marduk’s Address to the Demons*. [Compare the limits](#how-far-can-a-repeat-move).
 
 ## How we test the search
 
@@ -161,6 +161,7 @@ in the original order. We then hid the answer for some queries.
 | [4 points](studies/four-points/result.md) | 81 | 80 | 103/122 | 0 / 83 |
 | [5 points](studies/five-points/result.md) | 83 | 80 | 103/122 | 0 / 83 |
 | [6 points](studies/six-points/result.md) | 84 | 80 | 102/122 | 25 / 96 |
+| [7 points](studies/seven-points/result.md) | 85 | 80 | 102/122 | 25 / 96 |
 | Unrestricted (default) | 85 | 80 | 102/122 | 25 / 96 |
 
 The last column shows how often each rule gave fewer correct matches
@@ -169,8 +170,12 @@ the same tie order for every rule in each trial. These counts measure
 sensitivity to ties on the same material. They cannot predict the error
 rate on a new work.
 
-At five points, changing the tie order exposed losses in 83 of 100
-trials with answers hidden. At six, that rose to 96. The [next test](studies/six-points/result.md#attainable-coverage-and-controls)
+Seven was the smallest score gap that reproduced the unrestricted
+selection in every list we tested. The order within a list could still
+differ. With some answers hidden, the five-point limit kept the same
+80 lines and one more correct match in the original order. It lost
+to score order in 83 of 100 alternative orders, compared with 96 for
+both six and seven points. The [next test](studies/seven-points/result.md#data-controls-and-limits)
 is to give every query for a work the same incomplete reference text
 and check the matches against fresh labels.
 
