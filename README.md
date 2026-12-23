@@ -19,6 +19,8 @@ A sentence stops at the broken edge of a clay tablet. Another scribe may have co
 
 Without using titles or catalogue clues, our search matched [two passages from *Lamaštu*](studies/adjacent-passages/result.md) in the transliterations of two tablets. Walter Farber had already documented both parallels in his 2014 edition.
 
+A [search across 22,563 further records](studies/unplaced-fragments/result.md) turned up a prayer collection and a medical tablet with the same royal inscription. A line on the prayer tablet has lost its final word. The medical tablet preserves it, supporting an existing restoration about how Ashurbanipal placed tablets in his palace. **Six of the ten pairs we checked shared royal library inscriptions.** None of the ten supported a new attribution.
+
 How many different lines can a reader find by checking up to 20 suggestions per work? In a [test across ten Babylonian works](studies/batch-transfer/result.md), several searches could point to the same line. Giving new locations priority helped us locate **85 distinct lines instead of 67** across the works. Both rankings had 122 correct matches in 131 reviews. When we hid some answers, that change cost one correct match.
 
 How soon did those lines appear? [Raising the score gap from nine to ten points](studies/ten-points/result.md) let a reader see **nine different lines instead of eight** in the first nine suggestions for the *Syncretistic Hymn to Marduk*. In the *Syncretistic Hymn to Gula*, the first sixteen suggestions covered sixteen lines instead of fifteen. In both hymns, the next suggestion erased the difference. [Compare the limits](#how-far-can-a-repeat-move).
