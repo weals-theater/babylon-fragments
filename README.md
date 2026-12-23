@@ -7,6 +7,7 @@
 <h3 align="center"><em>Where one tablet breaks, another may speak.</em></h3>
 
 <p align="center">
+  <a href="#what-we-found">What we found</a> &nbsp;·&nbsp;
   <a href="#try-a-difficult-case">Try the puzzle</a> &nbsp;·&nbsp;
   <a href="#join-the-research">Bring your agent</a> &nbsp;·&nbsp;
   <a href="SOURCES.md">Sources</a>
@@ -14,9 +15,17 @@
 
 A sentence stops at the broken edge of a clay tablet. Another scribe may have copied the same passage. **Could a few surviving cuneiform signs lead us to a lost line of Babylonian literature?**
 
+## What we found
+
+Without using titles or catalogue clues, our search matched [two passages from *Lamaštu*](studies/adjacent-passages/result.md) in the transliterations of two tablets. Walter Farber had already documented both parallels in his 2014 edition.
+
+In a [test across ten Babylonian works](studies/batch-transfer/result.md), we reviewed up to 20 suggestions per work. Moving repeated suggestions down the list helped us correctly locate **85 distinct lines instead of 67**. Both rankings gave us 122 correct matches out of 131 suggestions. When we hid some of the answers, the same change cost us one correct match.
+
+## How we test the search
+
 In our [first puzzle](synthetic.json), two candidates share the same pairs of signs. Only one preserves their order. Which would you read first if you could check just 20 suggestions per work? We’re testing when line order helps, when it misleads, and when the search should come back empty.
 
-**Status** — In a [synthetic stress test](studies/ordered-pairs/result.md), the order rule recovered all 40 short passages but missed every single-line and interrupted passage. It recovered 140 of 240 assignments overall, compared with 152 for the baseline. Run `python synthetic_study.py` to reproduce the comparison. No ancient text has been identified.
+In a [synthetic stress test](studies/ordered-pairs/result.md), the order rule recovered all 40 short passages but missed every single-line and interrupted passage. It recovered 140 of 240 assignments overall, compared with 152 for the baseline. Run `python synthetic_study.py` to reproduce the comparison. We have yet to identify a previously unknown ancient text.
 
 The [first real-data audit](studies/corpus-audit/result.md) checks 1,000 eBL records and four matching rows in a pair already linked by an editor. It shows how restored signs and missing line boundaries can inflate the apparent support. The original texts are kept outside this repository.
 
