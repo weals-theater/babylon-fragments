@@ -1,0 +1,83 @@
+{
+  "elevation": {
+    "url": "https://www.ebl.lmu.de/api/texts/L/1/3/chapters/Standard%20Babylonian/-/display",
+    "sha256": "04edf66ef23831b8893e95eb5ebc1b1f1008ae813cb143532a5dd69ed1c1b7d7",
+    "exclude_library_ids": [
+      2,
+      5
+    ]
+  },
+  "adapa": {
+    "url": "https://www.ebl.lmu.de/api/texts/L/1/7/chapters/Standard%20Babylonian/-/display",
+    "sha256": "575fac3cd4b9c55b8e9c59127d42a6c5e1ba0e1f48bd2bb0dae81980b6454614",
+    "exclude_library_ids": [
+      1
+    ]
+  },
+  "dialogue": {
+    "url": "https://www.ebl.lmu.de/api/texts/L/2/4/chapters/Standard%20Babylonian/-/display",
+    "sha256": "30f4393ff17497c6d71296e27c5a9ac0122c03dacff862a3071217befa9aa739",
+    "exclude_library_ids": []
+  },
+  "ox": {
+    "url": "https://www.ebl.lmu.de/api/texts/L/2/9/chapters/Standard%20Babylonian/-/display",
+    "sha256": "ca50ccc8cc5c440a143b01b1e45c8f7e95acb5aef4ea888031d1310ce1c7b498",
+    "exclude_library_ids": []
+  },
+  "address": {
+    "url": "https://www.ebl.lmu.de/api/texts/L/3/3/chapters/Standard%20Babylonian/-/display",
+    "sha256": "c3df539c62950f9cf9e6cbc124960eaa23ad1eec1b04e5d7cc0c87f7cd565c29",
+    "exclude_library_ids": [
+      53
+    ]
+  },
+  "queen": {
+    "url": "https://www.ebl.lmu.de/api/texts/L/3/6/chapters/Standard%20Babylonian/-/display",
+    "sha256": "bdb18c1e5c54d4b397fc6c2db6e1dbd38b0b7849ebaf963230ecaae56fc3a02f",
+    "exclude_library_ids": []
+  },
+  "hymn": {
+    "url": "https://www.ebl.lmu.de/api/texts/L/3/9/chapters/Standard%20Babylonian/-/display",
+    "sha256": "f227cb33b31880cccfff12bb9644e4cac44279904d1bba96e9276b5c0e9e0559",
+    "exclude_library_ids": []
+  },
+  "erish": {
+    "url": "https://www.ebl.lmu.de/api/texts/L/3/11/chapters/Standard%20Babylonian/-/display",
+    "sha256": "b297721a78180b73193027571efad8d75afffc757cd20cfbdcd07ccb940cf94c",
+    "exclude_library_ids": []
+  },
+  "gula2": {
+    "url": "https://www.ebl.lmu.de/api/texts/L/3/12/chapters/Standard%20Babylonian/-/display",
+    "sha256": "b05ca85b9e4bb7654e78c2bfa0e2600ddb5bbe109e9263e5765f59636444a645",
+    "exclude_library_ids": []
+  },
+  "maqlu": {
+    "url": "https://www.ebl.lmu.de/api/texts/Mag/1/1/chapters/Standard%20Babylonian/I/display",
+    "sha256": "4d33b0c245cc7ff7ba4a0a87bfb3423e91850944b25b4728de9fe30295c93632",
+    "exclude_library_ids": []
+  },
+  "creation2": {
+    "url": "https://www.ebl.lmu.de/api/texts/L/1/2/chapters/Standard%20Babylonian/II/display",
+    "sha256": "04b7a7e66b5b7dec4bce73e5d93af9cd785e6933257da87359def25864fd952a",
+    "exclude_library_ids": [
+      1,
+      37
+    ]
+  },
+  "erra2": {
+    "url": "https://www.ebl.lmu.de/api/texts/L/1/5/chapters/Standard%20Babylonian/II/display",
+    "sha256": "faaccf1487b3127b18a2d3fc4a80e6b58b0a56cefe851ac6aca2ce4838211394",
+    "exclude_library_ids": [
+      11,
+      12
+    ]
+  },
+  "ludlul2": {
+    "url": "https://www.ebl.lmu.de/api/texts/L/2/2/chapters/Standard%20Babylonian/II/display",
+    "sha256": "0279c9c3ece9ff66c9872777ea7e6cc316a1bdc3d094ded533b24f9f663a055a",
+    "exclude_library_ids": [
+      1,
+      2
+    ]
+  }
+}
