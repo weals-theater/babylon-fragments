@@ -7,6 +7,7 @@
 <h3 align="center"><em>Where one tablet breaks, another may speak.</em></h3>
 
 <p align="center">
+  <a href="#what-we-found">What we found</a> &nbsp;·&nbsp;
   <a href="#try-a-difficult-case">Try the puzzle</a> &nbsp;·&nbsp;
   <a href="#join-the-research">Bring your agent</a> &nbsp;·&nbsp;
   <a href="SOURCES.md">Sources</a>
@@ -14,9 +15,19 @@
 
 A sentence stops at the broken edge of a clay tablet. Another scribe may have copied the same passage. **Could a few surviving cuneiform signs lead us to a lost line of Babylonian literature?**
 
+## What we found
+
+Without using titles or catalogue clues, our search matched [two passages from *Lamaštu*](studies/adjacent-passages/result.md) in the transliterations of two tablets. Walter Farber had already documented both parallels in his 2014 edition.
+
+In a [test across ten Babylonian works](studies/batch-transfer/result.md), we reviewed up to 20 suggestions per work. Moving repeated suggestions down the list helped us correctly locate **85 distinct lines instead of 67**. Both rankings gave us 122 correct matches out of 131 suggestions. When we hid some of the answers, the same change cost us one correct match.
+
+A [two-point limit](studies/two-points/result.md) kept **8 of the 18 extra lines**. With some answers hidden, the result depended on which tied suggestion came first. In 50 of 100 alternative orders we gained a line. In the other 50 we lost a correct match. [Compare the limits](#how-far-can-a-repeat-move).
+
+## How we test the search
+
 In our [first puzzle](synthetic.json), two candidates share the same pairs of signs. Only one preserves their order. Which would you read first if you could check just 20 suggestions per work? We’re testing when line order helps, when it misleads, and when the search should come back empty.
 
-**Status** — In a [synthetic stress test](studies/ordered-pairs/result.md), the order rule recovered all 40 short passages but missed every single-line and interrupted passage. It recovered 140 of 240 assignments overall, compared with 152 for the baseline. Run `python synthetic_study.py` to reproduce the comparison. No ancient text has been identified.
+In a [synthetic stress test](studies/ordered-pairs/result.md), the order rule recovered all 40 short passages but missed every single-line and interrupted passage. It recovered 140 of 240 assignments overall, compared with 152 for the baseline. Run `python synthetic_study.py` to reproduce the comparison. We have yet to identify a previously unknown ancient text.
 
 The [first real-data audit](studies/corpus-audit/result.md) checks 1,000 eBL records and four matching rows in a pair already linked by an editor. It shows how restored signs and missing line boundaries can inflate the apparent support. The original texts are kept outside this repository.
 
@@ -127,6 +138,33 @@ deferring repeats covered 18 more correct rows with 122/131 correct
 reviews when answers were available. In the mixed test it gained two
 rows and cost one correct review. The order of equal scores also mattered.
 
+### How far can a repeat move?
+
+A repeat proposes a location already suggested higher on the list.
+With a one-point limit, a new location scoring seven can pass a repeat
+scoring eight, but one scoring six must wait. We tested score limits
+only on suggestions confirmed on both sides. The batch search still
+uses the unrestricted rule by default.
+
+We reused the same ten works and reviewed up to 20 suggestions per work.
+Both line counts refer to distinct lines we located correctly. With all
+answers available, every rule gave **122 correct matches out of 131**
+in the original order. We then hid the answer for some queries.
+
+| Priority for new lines | Lines, all answers | Lines, some hidden | Correct matches, some hidden | Tie orders with losses, all / some hidden |
+| --- | ---: | ---: | ---: | ---: |
+| None (score order) | 67 | 78 | 103/122 | Reference |
+| [Equal scores](studies/equal-scores/result.md) | 69 | 78 | 103/122 | 0 / 0 |
+| [1 point](studies/one-point/result.md) | 72 | 78 | 103/122 | 0 / 0 |
+| [2 points](studies/two-points/result.md) | 75 | 79 | 103/122 | 0 / 50 |
+| Unrestricted (default) | 85 | 80 | 102/122 | 25 / 96 |
+
+The last column shows how often each rule gave fewer correct matches
+than score order when we changed the order of tied suggestions. We used
+the same tie order for every rule in each trial. These counts measure
+sensitivity to ties on the same material. They cannot predict the error
+rate on a new work.
+
 ## Starter tasks for contributors and agents
 
 1. **Audit the corpus.** Inspect up to 1,000 eBL records locally. Record the snapshot, stable IDs, line structure and markup for damaged or restored signs. Report exclusions and one synthetic conversion example.
@@ -139,21 +177,33 @@ Read the [study protocol](docs/protocol.md) and [sources and reuse terms](SOURCE
 
 Start with [four matching rows in two real records](studies/corpus-audit/result.md). An editor had already linked the passages. How much of the apparent match would survive if you hid every sign a modern editor had supplied?
 
+In a checkout of this project, ask Codex to run one study with
+[`$babylon-autoresearch`](.agents/skills/babylon-autoresearch/SKILL.md).
+For example, try `$babylon-autoresearch Independently check whether
+withdrawing an answer can turn a tie into a false match. Keep the patch local.`
+The skill checks ongoing work before choosing a question and records
+the plan before scoring. It takes its inspiration from the
+[whales2human research workflow](https://github.com/DenisSergeevitch/whales2human/tree/9e6af65679930415bdfa47723f581c4dde132afd/.agents/skills/autoresearch).
+
 **Copy this prompt into your research agent.** You can also [work through the steps yourself](CONTRIBUTING.md).
 
 ```text
 Clone https://github.com/weals-theater/babylon-fragments
+Use .agents/skills/babylon-autoresearch/SKILL.md for one study.
 Read AGENTS.md, docs/protocol.md, SOURCES.md and LOG.md.
-Check existing issues and pull requests. Choose an unclaimed check.
-Commit a short plan on a new branch before looking at the result.
+Check existing issues and pull requests. Use the requested question
+or choose an unclaimed check. Resume an unfinished plan if applicable.
+For a new study, commit the plan on a separate branch before scoring.
 
-Find a case where two passages look alike for the wrong reason.
+If choosing a question, look for misleadingly similar passages.
 Try a common phrase, a gap or a missing answer. Compare with match.py.
 Keep restorations and catalogue clues out of the score. Preserve gaps.
 Use synthetic examples in public tests. Leave attributions to specialists.
 
 Run the example and tests. Prepare a patch with the evidence, commands
-and limitations. Keep it local unless I authorize publication.
+and limitations. Update the research status in README.md. Weave any
+important finding into “What we found” with a link and its main limitation.
+Keep the patch local unless I authorize publication.
 ```
 
 [Study form](docs/study-template.md) · [Research log](LOG.md) · [Pull requests](https://github.com/weals-theater/babylon-fragments/pulls) · [Agent instructions](AGENTS.md)
