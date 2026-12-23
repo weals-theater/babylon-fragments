@@ -133,3 +133,38 @@ and [reuse information](https://www.ebl.lmu.de/about). Observe the
 for eBL readings. We screened literal words, preserved gaps and compared
 pairs on adjacent lines locally for noncommercial research. Keep
 downloads, translations, individual alignments and outcomes outside Git.
+
+## BF-36 · Search beyond the pilot
+
+On 23 December 2026 we used Yunus Cobanoglu’s [Zenodo deposit,
+Transliterated Fragments of the Electronic Babylonian Literature
+Project](https://doi.org/10.5281/zenodo.10018951). The [data paper](https://doi.org/10.5334/johd.148)
+is by Yunus Cobanoglu, Jussi Laasonen, Fabian Simonjetz, Ilya Khait,
+Sophie Cohen, Zsombor Földi, Aino Hätinen, Adrian Heinrich, Tonio
+Mitto, Geraldina Rozzi, Luis Sáenz and Enrique Jiménez.
+We used fragments.json from the October 2023 deposit. The Zenodo
+metadata lists CC BY 4.0. For the data we follow the more restrictive
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+in the [data paper](https://doi.org/10.5334/johd.148), pp. 4–5.
+Local noncommercial analysis filtered rows and compared surviving
+readings. Observe the same terms for any adaptations. We share
+identifiers, counts, pointers, independent analysis and code only.
+
+The [mask](studies/unplaced-fragments/excluded.txt) freezes exclusions
+so replication needs no live catalogue query. Earlier sources were
+the full BF-04 example, Gilgameš XI and XII, both identifiers in
+each BF-06 control passage, the nine BF-15 displays and all 20 displays
+inspected for BF-24. These include the 13 in that register plus L/1/1 I,
+L/2/6, L/2/7, L/2/10, L/3/1, L/3/2 and Lex/1/1 I. Prior manuscript
+metadata served only to exclude records.
+
+We lowercased identifiers and removed characters outside ASCII letters
+and digits. We compared museum numbers with and without suffixes,
+accessions, record IDs, CDLI and British Museum numbers where present,
+and exact ATF. We also matched numbered museum stems in prior notes.
+The [report](studies/unplaced-fragments/result.md) gives precedence
+and counts. This conservative approach can remove mere references
+and miss undocumented joins. The archive has no populated join lists.
+We checked the current eBL records and editions separately. See the
+[dated catalogue and publication checks](studies/unplaced-fragments/sources.md)
+for the evidence and limits of each reading.
