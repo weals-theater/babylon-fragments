@@ -4,16 +4,46 @@ from collections import Counter
 from hashlib import sha256
 import json
 from pathlib import Path
+from typing import NamedTuple
 
 from batch_transfer import ARMS, LATER, NEW, combine, load, search, totals
 from match import order_batch
 from top_twenty import BUDGET, REGISTER_ORDER
 from two_sided_context import load_panels
 
-LIMITS = {"tie": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
-RULES = ("score", *LIMITS, "default")
-BASES = ("score", "five", "default")
-FIELDS = (*RULES, *("vs_" + name for name in BASES))
+
+class GapStudy(NamedTuple):
+    """Consecutive score gaps starting at zero. Compare the last two limits."""
+    limits: tuple
+
+    @property
+    def max_gap(self):
+        return len(self.limits) - 1
+
+    @property
+    def current(self):
+        return self.limits[-1]
+
+    @property
+    def previous(self):
+        return self.limits[-2]
+
+    @property
+    def bases(self):
+        return ("score", self.previous, "default")
+
+    @property
+    def fields(self):
+        return ("score", *self.limits, "default", *("vs_" + name for name in self.bases))
+
+
+BF31 = GapStudy(("tie", "one", "two", "three", "four", "five", "six"))
+
+# Keep the original BF-31 constants available to scripts importing this module.
+LIMITS = {name: gap for gap, name in enumerate(BF31.limits)}
+RULES = ("score", *BF31.limits, "default")
+BASES = BF31.bases
+FIELDS = BF31.fields
 
 
 def mark(ranked):
@@ -46,7 +76,7 @@ def locations(hits, correct):
     return [correct[h["id"]] for h in hits if h["id"] in correct]
 
 
-def bounds(ranked, correct, budget=BUDGET):
+def bounds(ranked, correct, budget=BUDGET, *, study=BF31):
     """Evaluate legal top sets after ranking, holding score-order precision fixed."""
     if type(budget) is not int or budget < 0:
         raise ValueError("Expected a nonnegative review budget")
@@ -60,7 +90,7 @@ def bounds(ranked, correct, budget=BUDGET):
     outgoing = [i for i, (_, repeat) in enumerate(marked[:budget]) if repeat]
     incoming = (hit for hit, repeat in marked[budget:] if not repeat)
     for i, first in zip(reversed(outgoing), incoming):
-        if selected[i]["score"] - first["score"] > LIMITS["six"]:
+        if selected[i]["score"] - first["score"] > study.max_gap:
             break
         selected[i] = first
         selections += 1
@@ -72,10 +102,11 @@ def bounds(ranked, correct, budget=BUDGET):
     return dict(ceiling=best, selections=selections, unsafe=unsafe)
 
 
-def orders(hits):
+def orders(hits, *, study=BF31):
     ranked = order_batch(hits, diversity=False)
     queues = {"score": ranked, "default": order_batch(hits)}
-    queues.update({name: defer(ranked, gap) for name, gap in LIMITS.items()})
+    limits = {name: gap for gap, name in enumerate(study.limits)}
+    queues.update({name: defer(ranked, gap) for name, gap in limits.items()})
     keys = {h["id"] for h in ranked}
     if len(keys) != len(ranked):
         raise ValueError("Repeated study ID")
@@ -90,11 +121,11 @@ def orders(hits):
                 or [k for k in head if k in seen_first] != first
                 or [k for k in head if k not in seen_first] != repeats):
             raise ValueError("Changed candidate set, internal order or unconfirmed suffix")
-        if name in LIMITS:
+        if name in limits:
             # Include nonadjacent crossings when checking the original score gap.
             lowest = float("inf")
             for h in queue[:split]:
-                if h["score"] - lowest > LIMITS[name]:
+                if h["score"] - lowest > limits[name]:
                     raise ValueError("Exceeded the original score allowance")
                 lowest = min(lowest, h["score"])
     return queues
@@ -114,7 +145,7 @@ def exchanges(before, after, correct):
 
 
 def wrong_entrants(before, after, correct, withdrawn):
-    """Describe incoming errors when the six-point list loses to five points."""
+    """Describe incoming errors when the wider limit loses a correct call."""
     previous = {h["id"] for h in before}
     incoming = Counter()
     for h in after:
@@ -125,7 +156,7 @@ def wrong_entrants(before, after, correct, withdrawn):
     return incoming
 
 
-def compare(batch, seed=None):
+def compare(batch, seed=None, *, study=BF31):
     hits, correct, withdrawn = batch
     if seed is not None:
         prefix = f"BF23:{seed}:".encode("ascii")
@@ -137,7 +168,7 @@ def compare(batch, seed=None):
         correct = {alternate(k): value for k, value in correct.items()}
         withdrawn = {alternate(k) for k in withdrawn}
 
-    ranked = orders(hits)
+    ranked = orders(hits, study=study)
     top = {k: v[:BUDGET] for k, v in ranked.items()}
     reviewed = {name: locations(queue, correct) for name, queue in top.items()}
     base = set(reviewed["score"])
@@ -147,20 +178,21 @@ def compare(batch, seed=None):
         rows = set(calls)
         result[rule] = dict(correct=len(calls), rows=len(rows), gained=len(rows - base),
                             lost=len(base - rows), retained=len(rows & extra))
-    for name in BASES:
-        result["vs_" + name] = exchanges(top[name], top["six"], correct)
+    previous, current = study.previous, study.current
+    for name in study.bases:
+        result["vs_" + name] = exchanges(top[name], top[current], correct)
     result["errors"] = Counter()
     result["correct_exit_scores"] = Counter()
-    if result["six"]["correct"] < result["five"]["correct"]:
-        result["errors"] = wrong_entrants(top["five"], top["six"], correct, withdrawn)
+    if result[current]["correct"] < result[previous]["correct"]:
+        result["errors"] = wrong_entrants(top[previous], top[current], correct, withdrawn)
         # Count both sides separately. Several substitutions can happen at once.
-        kept = {h["id"] for h in top["six"]}
+        kept = {h["id"] for h in top[current]}
         result["correct_exit_scores"].update(
-            h["score"] for h in top["five"] if h["id"] in correct and h["id"] not in kept
+            h["score"] for h in top[previous] if h["id"] in correct and h["id"] not in kept
         )
     if seed is None:
-        limits = bounds(ranked["score"], correct)
-        for rule in LIMITS:
+        limits = bounds(ranked["score"], correct, study=study)
+        for rule in study.limits:
             if len(reviewed[rule]) >= len(reviewed["score"]) and result[rule]["rows"] > limits["ceiling"]:
                 raise ValueError("Legal prefix exceeded its maximum")
         result["counts"] = dict(available=len(hits), recoverable=len(correct),
@@ -172,17 +204,17 @@ def span(values):
     return [min(values), max(values)]
 
 
-def ranges(trials):
+def ranges(trials, *, study=BF31):
     """Use paired changes for each order, including net and gross call losses."""
     result = {}
-    comparisons = [(rule, rule, "score") for rule in RULES[1:]]
-    comparisons.extend(("vs_" + base, "six", base) for base in BASES[1:])
+    comparisons = [(rule, rule, "score") for rule in (*study.limits, "default")]
+    comparisons.extend(("vs_" + base, study.current, base) for base in study.bases[1:])
     for name, rule, base in comparisons:
         rows = [t[rule]["rows"] - t[base]["rows"] for t in trials]
         calls = [t[rule]["correct"] - t[base]["correct"] for t in trials]
         result[name] = dict(rows=span(rows), correct=span(calls),
                             declines=sum(n < 0 for n in calls))
-        if rule == "six":
+        if rule == study.current:
             changes = [t["vs_" + base] for t in trials]
             for field in ("swaps", "displaced", "replacements", "gained", "lost"):
                 result[name][field] = span([x[field] for x in changes])
@@ -193,38 +225,42 @@ def ranges(trials):
     result["joint"] = Counter()
     for trial in trials:
         baseline = trial["score"]["correct"]
-        five = trial["five"]["correct"] - baseline
-        six = trial["six"]["correct"] - baseline
-        result["joint"][f"{five},{six}"] += 1
+        previous = trial[study.previous]["correct"] - baseline
+        current = trial[study.current]["correct"] - baseline
+        result["joint"][f"{previous},{current}"] += 1
     return result
 
 
-def sensitivity(batches):
+def sensitivity(batches, *, study=BF31):
     """Aggregate each shared tie order across works before taking ranges."""
-    trials = {name: [compare(batch, seed) for seed in range(100)]
+    trials = {name: [compare(batch, seed, study=study) for seed in range(100)]
               for name, batch in batches.items()}
-    pooled = [{field: totals(t[field] for t in sample) for field in FIELDS}
+    pooled = [{field: totals(t[field] for t in sample) for field in study.fields}
               for sample in zip(*trials.values())]
+
     def by_work(field):
         counts = {k: totals(t[field] for t in work) for k, work in trials.items()}
         return {k: v for k, v in counts.items() if v}
 
-    return dict(pooled=ranges(pooled), works={k: ranges(t) for k, t in trials.items()},
+    return dict(pooled=ranges(pooled, study=study),
+                works={k: ranges(t, study=study) for k, t in trials.items()},
                 incoming_errors=by_work("errors"), correct_exit_scores=by_work("correct_exit_scores"))
 
 
-def panel(groups):
-    works = {name: {arm: compare(g[arm]) for arm in ARMS} for name, g in groups.items()}
-    fields = (*FIELDS, "errors", "correct_exit_scores", "counts")
+def panel(groups, *, study=BF31):
+    works = {name: {arm: compare(g[arm], study=study) for arm in ARMS}
+             for name, g in groups.items()}
+    fields = (*study.fields, "errors", "correct_exit_scores", "counts")
     fixed = {arm: {field: totals(w[arm][field] for w in works.values())
                    for field in fields} for arm in ARMS}
     present = {k: g["present"] for k, g in groups.items()}
     global_queue = combine(present.values())
-    fixed["global_twenty"] = compare(global_queue)
-    fixed["missing_work"] = compare(combine(g["missing_work"] for g in groups.values()))
-    ties = dict(present=sensitivity(present),
-                mixed=sensitivity({k: g["mixed"] for k, g in groups.items()}),
-                global_twenty=sensitivity({"global": global_queue}))
+    fixed["global_twenty"] = compare(global_queue, study=study)
+    absent = combine(g["missing_work"] for g in groups.values())
+    fixed["missing_work"] = compare(absent, study=study)
+    ties = dict(present=sensitivity(present, study=study),
+                mixed=sensitivity({k: g["mixed"] for k, g in groups.items()}, study=study),
+                global_twenty=sensitivity({"global": global_queue}, study=study))
     return dict(fixed=fixed, ties=ties, works=works)
 
 
@@ -237,7 +273,7 @@ def searches(panels, control):
 
 
 def check(report, expected):
-    """Check earlier orders before reporting the six-point comparison."""
+    """Check the fixed baselines through five points and the unrestricted default."""
     prior = ("tie", "one", "two", "three", "four", "five")
     for arm, values in expected.items():
         r = report["fixed"][arm]
@@ -249,15 +285,15 @@ def check(report, expected):
             raise ValueError(f"Earlier {arm} result changed")
 
 
-def run(folder):
+def evaluate(folder, study):
     panels, control, _ = load(folder)
     groups = searches(panels, control)
-    new = panel({k: groups[k] for k in NEW})
-    related = panel({k: groups[k] for k in LATER})
+    new = panel({k: groups[k] for k in NEW}, study=study)
+    related = panel({k: groups[k] for k in LATER}, study=study)
     earlier, xi = load_panels(folder)
     if tuple(earlier) != REGISTER_ORDER:
         raise ValueError("BF-23 register changed")
-    development = panel(searches(earlier, xi))
+    development = panel(searches(earlier, xi), study=study)
     # Available, reviews, score correct, rows (score through five), default correct and rows.
     check(new, dict(present=(728, 131, 122, 67, 69, 72, 75, 79, 81, 83, 122, 85),
                     mixed=(499, 122, 103, 78, 78, 78, 79, 79, 80, 80, 102, 80),
@@ -278,6 +314,12 @@ def run(folder):
     if (mixed["five"]["declines"] != 83 or mixed["five"]["correct"] != [-2, 0]
             or mixed["five"]["rows"] != [0, 2] or mixed["four"]["declines"] != 83):
         raise ValueError("BF-30 mixed tie results changed")
+    return new, related, development
+
+
+def run(folder):
+    new, related, development = evaluate(folder, BF31)
+    mixed = new["ties"]["mixed"]["pooled"]
     main = new["fixed"]["present"]["six"]
     counts = new["fixed"]["mixed"]
     loss = counts["six"]["correct"] < counts["five"]["correct"]
