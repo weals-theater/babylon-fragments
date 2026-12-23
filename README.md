@@ -21,7 +21,7 @@ Without using titles or catalogue clues, our search matched [two passages from *
 
 In a [test across ten Babylonian works](studies/batch-transfer/result.md), we reviewed up to 20 suggestions per work. Moving repeated suggestions down the list helped us correctly locate **85 distinct lines instead of 67**. Both rankings gave us 122 correct matches out of 131 suggestions. When we hid some of the answers, the same change cost us one correct match.
 
-Could we keep the extra lines by moving repeats only when scores tie? [Breaking ties in favor of a new line](studies/equal-scores/result.md) kept **2 of the 18 extra lines**. With some answers hidden, we recovered the lost match but gained no lines over score order. [Compare the limits](#how-far-can-a-repeat-move).
+How far can we move a repeat without risking a good match? A [one-point limit](studies/one-point/result.md) kept **5 of the 18 extra lines**. With some answers hidden, we recovered the lost match but gained no lines over score order. [Compare the limits](#how-far-can-a-repeat-move).
 
 ## How we test the search
 
@@ -140,9 +140,11 @@ rows and cost one correct review. The order of equal scores also mattered.
 
 ### How far can a repeat move?
 
-We tried giving a new line priority over a repeat only when their scores
-were equal. The experiment covered suggestions confirmed on both sides.
-The batch search still uses the unrestricted rule by default.
+A repeat proposes a location already suggested higher on the list.
+With a one-point limit, a new location scoring seven can pass a repeat
+scoring eight, but one scoring six must wait. We tested score limits
+only on suggestions confirmed on both sides. The batch search still
+uses the unrestricted rule by default.
 
 We reused the same ten works and reviewed up to 20 suggestions per work.
 Both line counts refer to distinct lines we located correctly. With all
@@ -153,6 +155,7 @@ in the original order. We then hid the answer for some queries.
 | --- | ---: | ---: | ---: | ---: |
 | None (score order) | 67 | 78 | 103/122 | Reference |
 | [Equal scores](studies/equal-scores/result.md) | 69 | 78 | 103/122 | 0 / 0 |
+| [1 point](studies/one-point/result.md) | 72 | 78 | 103/122 | 0 / 0 |
 | Unrestricted (default) | 85 | 80 | 102/122 | 25 / 96 |
 
 The last column shows how often each rule gave fewer correct matches
