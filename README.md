@@ -19,9 +19,9 @@ A sentence stops at the broken edge of a clay tablet. Another scribe may have co
 
 Without using titles or catalogue clues, our search matched [two passages from *Lamaštu*](studies/adjacent-passages/result.md) in the transliterations of two tablets. Walter Farber had already documented both parallels in his 2014 edition.
 
-In a [test across ten Babylonian works](studies/batch-transfer/result.md), we reviewed up to 20 suggestions per work. Moving repeated suggestions down the list helped us correctly locate **85 distinct lines instead of 67**. Both rankings gave us 122 correct matches out of 131 suggestions. When we hid some of the answers, the same change cost us one correct match.
+How many different lines can a reader find by checking up to 20 suggestions per work? In a [test across ten Babylonian works](studies/batch-transfer/result.md), several searches could point to the same line. Giving new locations priority helped us locate **85 distinct lines instead of 67** across the works. Both rankings had 122 correct matches in 131 reviews. When we hid some answers, that change cost one correct match.
 
-What if a reader stops early? In the *Syncretistic Hymn to Gula*, [raising the limit from eight to nine points](studies/nine-points/result.md) swapped suggestions 15 and 16. The first 15 matches were all correct either way, but now they covered **15 different lines instead of 14**. By the twentieth suggestion both lists covered the same 17 lines. [Compare the limits](#how-far-can-a-repeat-move).
+How soon did those lines appear? [Raising the score gap from nine to ten points](studies/ten-points/result.md) let a reader see **nine different lines instead of eight** in the first nine suggestions for the *Syncretistic Hymn to Marduk*. In the *Syncretistic Hymn to Gula*, the first sixteen suggestions covered sixteen lines instead of fifteen. In both hymns, the next suggestion erased the difference. [Compare the limits](#how-far-can-a-repeat-move).
 
 ## How we test the search
 
@@ -164,6 +164,7 @@ in the original order. We then hid the answer for some queries.
 | [7 points](studies/seven-points/result.md) | 85 | 80 | 102/122 | 25 / 96 |
 | [8 points](studies/eight-points/result.md) | 85 | 80 | 102/122 | 25 / 96 |
 | [9 points](studies/nine-points/result.md) | 85 | 80 | 102/122 | 25 / 96 |
+| [10 points](studies/ten-points/result.md) | 85 | 80 | 102/122 | 25 / 96 |
 | Unrestricted (default) | 85 | 80 | 102/122 | 25 / 96 |
 
 The last column shows how often each rule gave fewer correct matches
@@ -174,21 +175,20 @@ rate on a new work.
 
 A [seven-point limit](studies/seven-points/result.md) kept all 18
 extra lines and matched the unrestricted selection in every full list.
-A wider gap could still bring a line forward. With all answers available,
-we checked 123 ways to stop early across the ten works. Moving from
-[seven to eight points](studies/eight-points/result.md) improved coverage
-at ten stopping points. Moving from [eight to nine](studies/nine-points/result.md)
-improved it at one. Compared with the nine-point limit, unrestricted
-search still showed one more line after 9–11 reviews in the hymn to
-Marduk and after 16–17 in the hymn to Gula.
+A wider gap could still bring a line forward. With all answers available we
+checked 123 possible stopping points across the ten works.
+Moving from seven to [eight points](studies/eight-points/result.md)
+improved coverage at ten of them. Moving to [nine](studies/nine-points/result.md)
+helped at one and moving to [ten](studies/ten-points/result.md)
+helped at two. The unrestricted rule still showed one more line after
+10 or 11 reviews in the hymn to Marduk and after 17 in the hymn to Gula.
 
-With some answers hidden, the seven-, eight- and nine-point limits
-all covered 80 lines and missed the same correct match in *Marduk’s
-Address to the Demons*. Five points kept that match in the original
-order but lost to score order in 83 of 100 alternative orders. The
-[next test](studies/nine-points/result.md#data-and-limits) is to give
-every query for a work the same incomplete reference text and check
-the matches against fresh labels.
+With some answers hidden, all limits from seven to ten covered 80 lines
+and missed the same correct match in *Marduk’s Address to the Demons*.
+Five points kept that match in the original order but lost to score
+order in 83 of 100 alternative orders. The [next test](studies/ten-points/result.md#data-and-controls)
+is to give every query for a work the same incomplete reference text
+and check the matches against fresh labels.
 
 ## Starter tasks for contributors and agents
 
