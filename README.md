@@ -21,6 +21,8 @@ Without using titles or catalogue clues, our search matched [two passages from *
 
 In a [test across ten Babylonian works](studies/batch-transfer/result.md), we reviewed up to 20 suggestions per work. Moving repeated suggestions down the list helped us correctly locate **85 distinct lines instead of 67**. Both rankings gave us 122 correct matches out of 131 suggestions. When we hid some of the answers, the same change cost us one correct match.
 
+Could we keep the extra lines by moving repeats only when scores tie? [Breaking ties in favor of a new line](studies/equal-scores/result.md) kept **2 of the 18 extra lines**. With some answers hidden, we recovered the lost match but gained no lines over score order. [Compare the limits](#how-far-can-a-repeat-move).
+
 ## How we test the search
 
 In our [first puzzle](synthetic.json), two candidates share the same pairs of signs. Only one preserves their order. Which would you read first if you could check just 20 suggestions per work? We’re testing when line order helps, when it misleads, and when the search should come back empty.
@@ -136,6 +138,29 @@ deferring repeats covered 18 more correct rows with 122/131 correct
 reviews when answers were available. In the mixed test it gained two
 rows and cost one correct review. The order of equal scores also mattered.
 
+### How far can a repeat move?
+
+We tried giving a new line priority over a repeat only when their scores
+were equal. The experiment covered suggestions confirmed on both sides.
+The batch search still uses the unrestricted rule by default.
+
+We reused the same ten works and reviewed up to 20 suggestions per work.
+Both line counts refer to distinct lines we located correctly. With all
+answers available, every rule gave **122 correct matches out of 131**
+in the original order. We then hid the answer for some queries.
+
+| Priority for new lines | Lines, all answers | Lines, some hidden | Correct matches, some hidden | Tie orders with losses, all / some hidden |
+| --- | ---: | ---: | ---: | ---: |
+| None (score order) | 67 | 78 | 103/122 | Reference |
+| [Equal scores](studies/equal-scores/result.md) | 69 | 78 | 103/122 | 0 / 0 |
+| Unrestricted (default) | 85 | 80 | 102/122 | 25 / 96 |
+
+The last column shows how often each rule gave fewer correct matches
+than score order when we changed the order of tied suggestions. We used
+the same tie order for every rule in each trial. These counts measure
+sensitivity to ties on the same material. They cannot predict the error
+rate on a new work.
+
 ## Starter tasks for contributors and agents
 
 1. **Audit the corpus.** Inspect up to 1,000 eBL records locally. Record the snapshot, stable IDs, line structure and markup for damaged or restored signs. Report exclusions and one synthetic conversion example.
@@ -172,7 +197,9 @@ Keep restorations and catalogue clues out of the score. Preserve gaps.
 Use synthetic examples in public tests. Leave attributions to specialists.
 
 Run the example and tests. Prepare a patch with the evidence, commands
-and limitations. Keep it local unless I authorize publication.
+and limitations. Update the research status in README.md. Weave any
+important finding into “What we found” with a link and its main limitation.
+Keep the patch local unless I authorize publication.
 ```
 
 [Study form](docs/study-template.md) · [Research log](LOG.md) · [Pull requests](https://github.com/weals-theater/babylon-fragments/pulls) · [Agent instructions](AGENTS.md)
