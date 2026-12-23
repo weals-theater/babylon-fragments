@@ -15,6 +15,7 @@ from two_sided_context import load_panels
 class GapStudy(NamedTuple):
     """Consecutive score gaps starting at zero. Compare the last two limits."""
     limits: tuple
+    track_order: bool = False
 
     @property
     def max_gap(self):
@@ -144,6 +145,36 @@ def exchanges(before, after, correct):
                 gained=len(new_rows - old_rows), lost=len(old_rows - new_rows))
 
 
+ORDER_FIELDS = ("moved", "prefixes", "row_wins", "row_losses", "call_wins", "call_losses")
+
+
+def prefix_changes(before, after, correct):
+    """Count changed ranks and compare all shorter nonempty review budgets."""
+    if len(before) != len(after):
+        raise ValueError("Both rankings must have the same review count")
+
+    def prefixes(queue):
+        rows = set()
+        calls = 0
+        for hit in queue[:-1]:
+            key = hit["id"]
+            if key in correct:
+                rows.add(correct[key])
+                calls += 1
+            yield len(rows), calls
+
+    moved = sum(a["id"] != b["id"] for a, b in zip(before, after))
+    row_wins = row_losses = call_wins = call_losses = 0
+    for (r0, c0), (r1, c1) in zip(prefixes(before), prefixes(after)):
+        row_wins += r1 > r0
+        row_losses += r1 < r0
+        call_wins += c1 > c0
+        call_losses += c1 < c0
+    return dict(moved=moved, prefixes=max(0, len(before) - 1),
+                row_wins=row_wins, row_losses=row_losses,
+                call_wins=call_wins, call_losses=call_losses)
+
+
 def wrong_entrants(before, after, correct, withdrawn):
     """Describe incoming errors when the wider limit loses a correct call."""
     previous = {h["id"] for h in before}
@@ -180,7 +211,10 @@ def compare(batch, seed=None, *, study=BF31):
                             lost=len(base - rows), retained=len(rows & extra))
     previous, current = study.previous, study.current
     for name in study.bases:
-        result["vs_" + name] = exchanges(top[name], top[current], correct)
+        change = exchanges(top[name], top[current], correct)
+        if study.track_order:
+            change.update(prefix_changes(top[name], top[current], correct))
+        result["vs_" + name] = change
     result["errors"] = Counter()
     result["correct_exit_scores"] = Counter()
     if result[current]["correct"] < result[previous]["correct"]:
@@ -218,6 +252,10 @@ def ranges(trials, *, study=BF31):
             changes = [t["vs_" + base] for t in trials]
             for field in ("swaps", "displaced", "replacements", "gained", "lost"):
                 result[name][field] = span([x[field] for x in changes])
+            if study.track_order:
+                for field in ORDER_FIELDS:
+                    result[name][field] = span([x[field] for x in changes])
+                result[name]["ordered_same"] = sum(x["moved"] == 0 for x in changes)
             # Equal row counts can hide substitutions. Compare selected IDs.
             result[name]["identical"] = sum(x["swaps"] == 0 for x in changes)
             result[name]["paired_counts"] = Counter(f"{r},{c}" for r, c in zip(rows, calls))
