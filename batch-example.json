@@ -1,0 +1,37 @@
+{
+  "description": "Invented searches with two confirmed calls for row 7",
+  "queries": [
+    {
+      "id": "a", "work": "W",
+      "query": ["A B C D E"],
+      "query_neighbors": ["P Q", "R S"],
+      "candidates": {"x": ["A B C D E"]},
+      "candidate_rows": {"x": 7},
+      "candidate_neighbors": {"x": ["P Q", "R S"]}
+    },
+    {
+      "id": "b", "work": "W",
+      "query": ["A B C D ?"],
+      "query_neighbors": ["P Q", "R S"],
+      "candidates": {"y": ["A B C D E"]},
+      "candidate_rows": {"y": 7},
+      "candidate_neighbors": {"y": ["P Q", "R S"]}
+    },
+    {
+      "id": "c", "work": "W",
+      "query": ["F G H"],
+      "query_neighbors": ["I J", "K L"],
+      "candidates": {"z": ["F G H"]},
+      "candidate_rows": {"z": 12},
+      "candidate_neighbors": {"z": ["I J", "K L"]}
+    },
+    {
+      "id": "d", "work": "W",
+      "query": ["U V W X Y"],
+      "query_neighbors": [null, "M N"],
+      "candidates": {"u": ["U V W X Y"]},
+      "candidate_rows": {"u": 30},
+      "candidate_neighbors": {"u": ["I J", "M N"]}
+    }
+  ]
+}

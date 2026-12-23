@@ -101,3 +101,35 @@ for eBL readings. We screened literal words, marked gaps and counted
 pairs locally for noncommercial research. Only aggregate results, code,
 source metadata and synthetic examples are included. Keep all downloads,
 translations, images and individual outcomes outside Git.
+
+## BF-24 · New works and later tablets
+
+[BF-24](studies/batch-transfer/result.md) uses the following Standard
+Babylonian editions in the [electronic Babylonian Library](https://www.ebl.lmu.de/corpus/),
+accessed 23 December 2026. The [input register](studies/batch-transfer/inputs.json)
+records display URLs, SHA-256 digests and exclusions. Dates and credits
+follow each display record. The absent-work control reuses the pinned
+Gilgameš XI edition credited under BF-09.
+
+| Edition | Date | Editors | Revisions |
+| --- | --- | --- | --- |
+| [The Elevation of Babylon](https://www.ebl.lmu.de/corpus/L/1/3/SB/-) | 2026-11-18 | Enrique Jiménez, Anmar A. Fadhil | — |
+| [Adapa](https://www.ebl.lmu.de/corpus/L/1/7/SB/-) | 2022-06-02 | Tonio D. N. Mitto | Zsombor J. Földi, Adrian C. Heinrich, Enrique Jiménez |
+| [Dialogue of Pessimism](https://www.ebl.lmu.de/corpus/L/2/4/SB/-) | 2022-09-13 | Anmar A. Fadhil | Tonio D. N. Mitto, Zsombor J. Földi, Aino Hätinen, Enrique Jiménez, Geraldina Rozzi |
+| [Series of Ox and Horse](https://www.ebl.lmu.de/corpus/L/2/9/SB/-) | 2022-04-05 | Enrique Jiménez | Aino Hätinen, Adrian C. Heinrich, Geraldina Rozzi, Tonio D. N. Mitto |
+| [Marduk’s Address to the Demons](https://www.ebl.lmu.de/corpus/L/3/3/SB/-) | 2020-01-01 | Jeremiah L. Peterson | Zsombor F. Földi, Adrian C. Heinrich, Enrique Jiménez, Tonio D. N. Mitto |
+| [Hymn to the Queen of Nippur](https://www.ebl.lmu.de/corpus/L/3/6/SB/-) | 2021-05-07 | Zsombor J. Földi | Aino Hätinen, Adrian C. Heinrich, Enrique Jiménez, Tonio D. N. Mitto |
+| [Hymn to Ištar (“Ištar 2”)](https://www.ebl.lmu.de/corpus/L/3/9/SB/-) | 2023-03-20 | Geraldina Rozzi | Enrique Jiménez |
+| [Syncretistic Hymn to Marduk](https://www.ebl.lmu.de/corpus/L/3/11/SB/-) | 2023-04-18 | Anmar A. Fadhil, Enrique Jiménez | — |
+| [Syncretistic Hymn to Gula](https://www.ebl.lmu.de/corpus/L/3/12/SB/-) | 2023-06-21 | Elizabeth Bennett | — |
+| [Maqlû I](https://www.ebl.lmu.de/corpus/Mag/1/1/SB/I) | 2024-03-01 | Tzvi Abusch | Daniel Schwemer |
+| [Poem of Creation II](https://www.ebl.lmu.de/corpus/L/1/2/SB/II) | 2021-07-13 | Adrian C. Heinrich | Tonio D. N. Mitto, Zsombor J. Földi, Enrique Jiménez |
+| [Erra Epic II](https://www.ebl.lmu.de/corpus/L/1/5/SB/II) | 2026-12-22 | Enrique Jiménez, Anmar A. Fadhil | — |
+| [Righteous Sufferer II](https://www.ebl.lmu.de/corpus/L/2/2/SB/II) | 2022-08-30 | Aino Hätinen | Zsombor J. Földi, Adrian C. Heinrich, Enrique Jiménez, Tonio D. N. Mitto |
+
+See the [eBL corpus description](https://www.ebl.lmu.de/about/corpus)
+and [reuse information](https://www.ebl.lmu.de/about). Observe the
+[CC BY-NC-SA 4.0 terms](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+for eBL readings. We screened literal words, preserved gaps and compared
+pairs on adjacent lines locally for noncommercial research. Keep
+downloads, translations, individual alignments and outcomes outside Git.

@@ -82,6 +82,51 @@ same mapping. Use `review=False` or CLI `--no-review` for the original
 JSON fields. The rule was studied on single lines. Multi-line passages
 keep their boundaries and need separate validation.
 
+## Review a batch of line searches
+
+Try [four invented searches](batch-example.json) with a two-call budget.
+
+```sh
+python match.py batch-example.json --limit 2
+python match.py batch-example.json --limit 2 --no-diversity
+```
+
+The default shows rows **7 and 12**. The second command shows **7 and 7**.
+Without a limit the default returns 7, 12, 7, 30. A repeated suggestion
+remains available, ahead of the last call with incomplete context.
+Use `--limit 20` for one top 20 across the file. Run separate batches for
+20 per work. The Python equivalent is `rank_batch(queries, limit=20)`.
+The single-query command and `rank()` keep their original order.
+
+Each item in `queries` is one search against a reference work.
+
+- Set an opaque string `id` before scoring and a string `work` for the
+  reference. Use each combination once. Keep row IDs stable within a
+  work, including across different candidate pools. Group copies with
+  `candidate_rows` or use stable candidate IDs as rows.
+- Supply one normalized line per passage in `query` and `candidates`.
+  A suggestion needs a unique best row with at least two shared pairs
+  and a pair exclusive to that row in a top reading. Other rows with
+  just one matching pair still count as rivals. Tied rows abstain.
+- Optional `query_neighbors` and each entry in `candidate_neighbors`
+  take `[previous, next]` strings. Use immediate lines from the same
+  copy. Use `null` for a missing or withheld line. Never skip ahead
+  across damage. The caller must verify adjacency and remove withheld
+  material from both the central candidates and their neighbors.
+
+`confirmed_by` lists qualifying readings that share at least one pair
+with the query on **each** side in order. These calls come first.
+Within each group the initial order is descending score, then ascending
+query ID and work. By default, the first call for each predicted
+work and row precedes repeats within the confirmed group. Other calls
+keep their order. Use `--no-diversity` or `diversity=False` to keep
+the initial order. `--no-review` only hides weak-overlap warnings.
+
+**Context can support a wrong location.** In [BF-24](studies/batch-transfer/result.md),
+deferring repeats covered 18 more correct rows with 122/131 correct
+reviews when answers were available. In the mixed test it gained two
+rows and cost one correct review. The order of equal scores also mattered.
+
 ## Starter tasks for contributors and agents
 
 1. **Audit the corpus.** Inspect up to 1,000 eBL records locally. Record the snapshot, stable IDs, line structure and markup for damaged or restored signs. Report exclusions and one synthetic conversion example.
