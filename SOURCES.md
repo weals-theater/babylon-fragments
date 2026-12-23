@@ -168,3 +168,29 @@ and miss undocumented joins. The archive has no populated join lists.
 We checked the current eBL records and editions separately. See the
 [dated catalogue and publication checks](studies/unplaced-fragments/sources.md)
 for the evidence and limits of each reading.
+
+## BF-37 · Beyond repeated formulas
+
+The [study](studies/beyond-formulas/result.md) reuses the [BF-36
+archive, exclusion list, credits and control passages](#bf-36--search-beyond-the-pilot)
+under the same terms. We masked headings, counted triplets and compared
+surviving contexts locally. After review we also compared two sign-code
+endings in the frozen archive. Keep all data outside Git. Only code,
+identifiers, locators, aggregate counts and original analysis are included.
+
+We consulted the [electronic Babylonian Library](https://www.ebl.lmu.de/)
+on 23 December 2026. For each record we inspected the fragment metadata
+and corpus links, using the library identifier in the corresponding
+[adjacent-line](studies/beyond-formulas/forward.md) or [single-run](studies/beyond-formulas/singles.md)
+table. The catalogue provides bibliography and editorial notes. We
+followed selected leads to external editions and references. Those
+tables identify sources for individual comparisons, including earlier
+links through related copies. Check current terms separately for live
+entries, linked editions and translations.
+
+For F53 and F66 see the [Chicago Assyrian Dictionary, volume 15, S](https://isac.uchicago.edu/publications/chicago-assyrian-dictionary-volume-15-s),
+p. 18, and the catalogue entries for [K.6552](https://www.ebl.lmu.de/library/K.6552),
+[K.3683](https://www.ebl.lmu.de/library/K.3683) and [AO.6453](https://www.ebl.lmu.de/library/AO.6453).
+For F34 compare [Hätinen (2021)](https://www.zaphon.de/moon-god/en),
+p. 96 n. 502, and [Fincke and Horowitz, AfO 56 (2025)](https://orientalistik.univie.ac.at/fileadmin/user_upload/i_orientalistik/Publikationen/AfO56_Inhaltsverzeichnis.pdf#page=2),
+pp. 23–32. The latter citation was verified bibliographically.
