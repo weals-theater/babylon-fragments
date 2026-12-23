@@ -2,6 +2,8 @@
 
 Find lost lines in Babylonian literature by matching damaged cuneiform texts to known works and testing when a match should be rejected.
 
+For autonomous research, use the [Babylon Autoresearch skill](.agents/skills/babylon-autoresearch/SKILL.md) to choose or resume one study. A requested comparison takes priority over choosing a new question.
+
 Read [the overview](README.md), [the protocol](docs/protocol.md), [the sources](SOURCES.md) and [the log](LOG.md) before selecting a question. Check current issues and pull requests when available. Write in English. Give source titles or labels in English and preserve original URLs and identifiers.
 
 ## One question per contribution

@@ -17,4 +17,4 @@ A reviewer should be able to rerun the work without access to your account. Incl
 
 ## Prompt for a research assistant
 
-> Read README.md, AGENTS.md, SOURCES.md, docs/protocol.md and LOG.md. Check existing work, then select one unclaimed starter task. Write a falsifiable plan, reproduce the baseline, look for a counterexample and run the tests. Report what was observed, what remains uncertain and exactly how to reproduce it. Keep the work local unless I explicitly authorize publication.
+> Use the [Babylon Autoresearch skill](.agents/skills/babylon-autoresearch/SKILL.md) for one study. Read README.md, AGENTS.md, SOURCES.md, docs/protocol.md and LOG.md. Check existing work, then follow the requested question or choose one unclaimed check. Commit a falsifiable plan before scoring, reproduce the baseline, look for a counterexample and run the tests. Report what was observed, what remains uncertain and exactly how to reproduce it. Keep the work local unless I explicitly authorize publication.
