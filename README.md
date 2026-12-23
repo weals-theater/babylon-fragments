@@ -21,7 +21,7 @@ Without using titles or catalogue clues, our search matched [two passages from *
 
 In a [test across ten Babylonian works](studies/batch-transfer/result.md), we reviewed up to 20 suggestions per work. Moving repeated suggestions down the list helped us correctly locate **85 distinct lines instead of 67**. Both rankings gave us 122 correct matches out of 131 suggestions. When we hid some of the answers, the same change cost us one correct match.
 
-A [three-point limit](studies/three-points/result.md) kept **12 of the 18 extra lines**, four more than a two-point limit. With some answers hidden, both limits picked the same suggestions and lost a correct match in 50 of 100 alternative tie orders. [Compare the limits](#how-far-can-a-repeat-move).
+A [four-point limit](studies/four-points/result.md) kept **14 of the 18 extra lines**. With some answers hidden, moving from three points to four gained one line in 44 of 100 alternative tie orders. In the other 56 it cost a correct match. [Compare the limits](#how-far-can-a-repeat-move).
 
 ## How we test the search
 
@@ -158,6 +158,7 @@ in the original order. We then hid the answer for some queries.
 | [1 point](studies/one-point/result.md) | 72 | 78 | 103/122 | 0 / 0 |
 | [2 points](studies/two-points/result.md) | 75 | 79 | 103/122 | 0 / 50 |
 | [3 points](studies/three-points/result.md) | 79 | 79 | 103/122 | 0 / 50 |
+| [4 points](studies/four-points/result.md) | 81 | 80 | 103/122 | 0 / 83 |
 | Unrestricted (default) | 85 | 80 | 102/122 | 25 / 96 |
 
 The last column shows how often each rule gave fewer correct matches
