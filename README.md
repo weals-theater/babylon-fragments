@@ -139,15 +139,25 @@ Read the [study protocol](docs/protocol.md) and [sources and reuse terms](SOURCE
 
 Start with [four matching rows in two real records](studies/corpus-audit/result.md). An editor had already linked the passages. How much of the apparent match would survive if you hid every sign a modern editor had supplied?
 
+In a checkout of this project, ask Codex to run one study with
+[`$babylon-autoresearch`](.agents/skills/babylon-autoresearch/SKILL.md).
+For example, try `$babylon-autoresearch Independently check whether
+withdrawing an answer can turn a tie into a false match. Keep the patch local.`
+The skill checks ongoing work before choosing a question and records
+the plan before scoring. It takes its inspiration from the
+[whales2human research workflow](https://github.com/DenisSergeevitch/whales2human/tree/9e6af65679930415bdfa47723f581c4dde132afd/.agents/skills/autoresearch).
+
 **Copy this prompt into your research agent.** You can also [work through the steps yourself](CONTRIBUTING.md).
 
 ```text
 Clone https://github.com/weals-theater/babylon-fragments
+Use .agents/skills/babylon-autoresearch/SKILL.md for one study.
 Read AGENTS.md, docs/protocol.md, SOURCES.md and LOG.md.
-Check existing issues and pull requests. Choose an unclaimed check.
-Commit a short plan on a new branch before looking at the result.
+Check existing issues and pull requests. Use the requested question
+or choose an unclaimed check. Resume an unfinished plan if applicable.
+For a new study, commit the plan on a separate branch before scoring.
 
-Find a case where two passages look alike for the wrong reason.
+If choosing a question, look for misleadingly similar passages.
 Try a common phrase, a gap or a missing answer. Compare with match.py.
 Keep restorations and catalogue clues out of the score. Preserve gaps.
 Use synthetic examples in public tests. Leave attributions to specialists.
