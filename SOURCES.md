@@ -194,3 +194,20 @@ p. 18, and the catalogue entries for [K.6552](https://www.ebl.lmu.de/library/K.6
 For F34 compare [Hätinen (2021)](https://www.zaphon.de/moon-god/en),
 p. 96 n. 502, and [Fincke and Horowitz, AfO 56 (2025)](https://orientalistik.univie.ac.at/fileadmin/user_upload/i_orientalistik/Publikationen/AfO56_Inhaltsverzeichnis.pdf#page=2),
 pp. 23–32. The latter citation was verified bibliographically.
+
+## BF-38 · Publication status of F66
+
+We checked the current [eBL entry for K.6552](https://www.ebl.lmu.de/library/K.6552),
+the [K.3683 entry](https://www.ebl.lmu.de/library/K.3683), and the possible
+join entries for [K.2692](https://www.ebl.lmu.de/library/K.2692) and
+[K.7141](https://www.ebl.lmu.de/library/K.7141) on 24 December 2026.
+The [Chicago Assyrian Dictionary, volume 15, S](https://isac-assets.s3.amazonaws.com/isac-publications/cad_s.pdf#page=42),
+p. 18, cites K.3683+ reverse 12–13 through Lenormant no. 88.
+The [Internet Archive catalogue record for Lenormant’s 1873 volume](https://archive.org/details/choixdetextescun00leno)
+records the title *Choix de textes cunéiformes inédits ou incomplètement
+publiés jusqu’à ce jour*. For the separate later title by A. Boissier,
+see the [SAA VIII abbreviation list](https://oracc.museum.upenn.edu/saao/knpp/downloads/hunger_saa8_intro.pdf#page=20),
+p. XXVI. We found no accessible source in this review that explicitly
+aligns K.6552 lines 2′–4′ with K.3683 reverse 12–14. The result does not
+establish priority or prove that no such publication exists. No upstream
+transliteration or image was added to this repository.
